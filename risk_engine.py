@@ -45,10 +45,14 @@ def analyze(rows):
     # Atypical transfers relative to the other outgoing transactions.
     for r in rows:
         others=[x["amount"] for x in outgoing[r["sender_account"]] if x is not r]
-        baseline=statistics.median(others) if len(others)>=3 else global_median
+        personal=len(others)>=3
+        baseline=statistics.median(others) if personal else global_median
         ratio=r["amount"]/max(1,baseline)
         if ratio>=4 and r["amount"]>=max(40000,global_median*4):
-            flag(r,"unusual_amount",min(36,20+int(math.log2(ratio)*3)),f"Сумма в {ratio:.1f} раза выше типичной")
+            # A population median is weaker evidence than a personal baseline.
+            cap=36 if personal else 22
+            qualifier="типичной суммы счёта" if personal else "медианы набора (личной истории мало)"
+            flag(r,"unusual_amount",min(cap,20+int(math.log2(ratio)*3)),f"Сумма в {ratio:.1f} раза выше {qualifier}")
         if 0<=r["dt"].hour<5:
             flag(r,"night",10,"Перевод ночью")
         if r["sender_account_age_days"]<=14 and r["amount"]>=100000:
@@ -71,10 +75,15 @@ def analyze(rows):
     # Follow flows with near-preserved money, across multiple accounts.
     # The same generic detector works on new synthetic input; no IDs hard-coded.
     successors=defaultdict(list)
+    cycle_successors=defaultdict(list)
     for r in rows:
         for nxt in outgoing[r["receiver_account"]]:
             minutes=(nxt["dt"]-r["dt"]).total_seconds()/60
-            if 0<minutes<=120 and r["amount"]>=50000 and .70<=nxt["amount"]/r["amount"]<=1.05:
+            ratio=nxt["amount"]/r["amount"]
+            # Cycle search allows a slower relay, but requires much closer amounts.
+            if 0<minutes<=360 and r["amount"]>=50000 and .85<=ratio<=1.02:
+                cycle_successors[r["transaction_id"]].append(nxt["transaction_id"])
+            if 0<minutes<=120 and r["amount"]>=50000 and .70<=ratio<=1.05:
                 successors[r["transaction_id"]].append(nxt["transaction_id"])
                 if minutes<=60:
                     flag(r,"transit",28,"Средства почти полностью пересланы дальше в течение часа")
@@ -87,20 +96,35 @@ def analyze(rows):
             if nxt in path: continue
             r=tx[nxt]; dest=r["receiver_account"]
             new=path+[nxt]; newnodes=nodes+[dest]
-            if dest==nodes[0] and len(new)>=3:
-                # Original feature: closed loop with same or near-same total.
-                if min(tx[t]["amount"] for t in new)/max(tx[t]["amount"] for t in new)>=.7 and (r["dt"]-first["dt"])<=timedelta(hours=8):
-                    rings[tuple(new)] = dict(transactions=new,accounts=newnodes,kind="circle",start_amount=first["amount"],end_amount=r["amount"])
+            if dest==nodes[0]:
                 continue
             if dest in nodes: continue
             if len(new)>=3:
                 chains[tuple(new)] = dict(transactions=new,accounts=newnodes,kind="chain",start_amount=first["amount"],end_amount=r["amount"])
             if len(new)<5: search(new,newnodes)
+    def search_cycle(path,nodes):
+        first=tx[path[0]]
+        for nxt in cycle_successors[path[-1]]:
+            if nxt in path: continue
+            r=tx[nxt]; dest=r["receiver_account"]
+            new=path+[nxt]; newnodes=nodes+[dest]
+            if dest==nodes[0]:
+                # Require at least three distinct accounts, chronological return,
+                # and retained amount across the whole loop, not only each leg.
+                if len(new)>=3 and (r["dt"]-first["dt"])<=timedelta(hours=24) and min(tx[t]["amount"] for t in new)/max(tx[t]["amount"] for t in new)>=.85:
+                    rings[tuple(new)]=dict(transactions=new,accounts=newnodes,kind="circle",start_amount=first["amount"],end_amount=r["amount"])
+                continue
+            if dest in nodes: continue
+            if len(new)<5: search_cycle(new,newnodes)
     for r in rows:
         if r["amount"]>=50000:
-            search([r["transaction_id"]],[r["sender_account"],r["receiver_account"]])
+            initial=[r["sender_account"],r["receiver_account"]]
+            if initial[0]!=initial[1]:
+                search([r["transaction_id"]],initial)
+                search_cycle([r["transaction_id"]],initial)
     # Keep maximal paths so shorter subpaths do not duplicate evidence.
-    all_paths=sorted([*chains.values(),*rings.values()],key=lambda x:-len(x["transactions"]))
+    # Place circles first so their incomplete chain prefixes do not duplicate evidence.
+    all_paths=sorted([*rings.values(),*chains.values()],key=lambda x:(x["kind"]!="circle",-len(x["transactions"]),tuple(x["transactions"])))
     paths=[]
     for p in all_paths:
         if p["kind"]=="chain" and any(set(p["transactions"])<=set(q["transactions"]) for q in paths): continue
@@ -110,13 +134,25 @@ def analyze(rows):
             else: flag(tx[tid],"long_chain",52,"Связь с цепочкой из нескольких последовательных переводов")
     result=[]
     for r in rows:
-        features=sorted(signals[r["transaction_id"]].values(),key=lambda v:-v[0])
-        # Related transit and chain signals overlap: use the stronger one.
         d=signals[r["transaction_id"]]
-        pts=sum(v[0] for v in d.values())-(min(d["transit"][0],d["long_chain"][0]) if "transit" in d and "long_chain" in d else 0)
+        # Do not count the same underlying path or burst several times.
+        families=(("transit","long_chain","circular_flow"),("burst","repeated_threshold"))
+        grouped={k for family in families for k in family}
+        effective={k:v for k,v in d.items() if k not in grouped}
+        for family in families:
+            present=[k for k in family if k in d]
+            if present:
+                key=max(present,key=lambda k:d[k][0])
+                effective[key]=d[key]
+        # An isolated two-link relay may be an ordinary intermediary payment.
+        # In the absence of another independent signal, cap below high priority.
+        pts=sum(v[0] for v in effective.values())
+        if set(effective)=={"transit","unusual_amount"}:
+            pts=min(69,pts)
         score=min(100,pts)
+        ordered=sorted(effective.items(),key=lambda kv:(-kv[1][0],kv[0]))
         record={k:v for k,v in r.items() if k!="dt"}
-        record.update(risk_score=score,risk_level=level(score),reasons=[v[1] for v in features[:3]] or ["Выраженных признаков риска не обнаружено"],features=list(d))
+        record.update(risk_score=score,risk_level=level(score),reasons=[v[1] for _,v in ordered[:3]] or ["Выраженных признаков риска не обнаружено"],features=list(d),score_components={k:v[0] for k,v in ordered})
         result.append(record)
     by_ac=defaultdict(list)
     for r in result:
