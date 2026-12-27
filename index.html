@@ -141,6 +141,42 @@ article b{display:block;font-size:clamp(21px,2vw,32px);letter-spacing:-.8px;colo
   #player{padding-block:8px}
   #panel:has(#paths:not([hidden])) #graph{max-height:max(250px,calc(100vh - 465px))}
 }
+#details #accountReport{display:inline-flex;align-items:center;gap:7px;margin:0 0 0 auto;padding:8px 11px;color:#244fc8;background:#eff4ff;border-color:#d5e2ff}
+#details #accountReport:hover{background:#dce7ff}
+#accountReport svg{width:16px;height:16px}
+#sheet{display:none}
+@page{
+  size:A4 portrait;
+  margin:13mm 12mm 16mm;
+  @bottom-left{content:"TRACE Lite    /    Черновик для аналитика";font:9pt "Segoe UI",sans-serif;color:#516482}
+  @bottom-right{content:counter(page) " / " counter(pages);font:9pt "Segoe UI",sans-serif;color:#516482}
+}
+@media print{
+  body:has(#sheet){background:white}
+  body:has(#sheet)>:not(#sheet){display:none}
+  #sheet{display:block;font-size:10pt;line-height:1.35;overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #sheet .mast{border-bottom:2px solid var(--blue);padding-bottom:7px;font-weight:600;color:#415475}
+  #sheet .mast b{color:var(--blue);letter-spacing:.5px;font-size:13pt}
+  #sheet h1{font-size:20pt;margin:10px 0 4px}
+  #sheet .pill{font-size:11pt}
+  #sheet .note{color:#455876;font-size:9pt}
+  #sheet .note+h2{margin-top:10px}
+  #sheet .totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  #sheet .totals div{padding:10px 14px;background:#f2f6ff;border:1px solid #dce6ff;border-radius:9px}
+  #sheet .totals b{display:block;font-size:15pt;margin-top:2px}
+  #sheet h2{font-size:12pt;break-after:avoid}
+  #sheet ul{margin:4px 0 12px}
+  #sheet figure{margin:12px 0;break-inside:avoid;border:1px solid var(--line);padding:10px 12px;border-radius:9px}
+  #sheet svg{display:block;width:100%;height:auto}
+  #sheet table{table-layout:fixed;font-size:9pt}
+  #sheet tr{break-inside:avoid;cursor:default}
+  #sheet th,#sheet td{font-size:inherit;padding:7px 4px;text-align:left;vertical-align:top;white-space:normal}
+  #sheet th{font-weight:600;color:#394e70}
+  #sheet .tableTitle{padding:10px 0 7px;font-size:11pt;background:white;color:#172742}
+  #sheet td:nth-child(5),#sheet th:nth-child(5){text-align:right}
+  #sheet td:nth-child(6),#sheet th:nth-child(6){text-align:center}
+  #sheet td b{padding:2px 4px;border-radius:4px}
+}
 </style>
 <body>
 <div class="top"><header>
@@ -300,6 +336,7 @@ function riskChart(s){
 }
 async function request(file){
   pause();
+  if($('accountReport'))$('accountReport').disabled=true;
   $('notice').textContent='Анализируем операции…';
   $('upload').disabled=$('demo').disabled=$('download').disabled=true;
   try{
@@ -324,6 +361,7 @@ async function request(file){
   finally{
     $('upload').disabled=$('demo').disabled=false;
     $('download').disabled=!report;
+    if($('accountReport'))$('accountReport').disabled=false;
     $('file').value='';
   }
 }
@@ -476,11 +514,148 @@ function showRoute(p,t){
   $('account').value=selected.sender_account;
   draw();renderRows(page);
 }
+// Aggregate direct links independently of the on-screen graph's zoom, depth and limit.
+function flow(rows,id,field,other){
+  const peers=new Map();
+  let count=0,total=0;
+  for(const t of rows){
+    if(t[field]!==id)continue;
+    count++;
+    total+=t.amount;
+    const peer=t[other];
+    if(!peers.has(peer))peers.set(peer,{id:peer,total:0,risk:0});
+    const link=peers.get(peer);
+    link.total+=t.amount;
+    link.risk=Math.max(link.risk,t.risk_score);
+  }
+  return {count,total,links:[...peers.values()].sort((a,b)=>b.total-a.total)};
+}
+function printGraph(sheet,id,incoming,outgoing){
+  // Split wide networks into print-sized blocks without dropping counterparties.
+  const size=8,blocks=Math.ceil(Math.max(incoming.length,outgoing.length)/size);
+  for(let i=0;i<blocks;i++){
+    const sides=[incoming,outgoing].map(list=>list.slice(i*size,(i+1)*size));
+    const h=Math.max(2,sides[0].length,sides[1].length)*34+4,cy=h/2;
+    const figure=node('figure');
+    const chart=svg('svg',{viewBox:'0 0 680 '+h,'aria-label':'Граф счёта '+id});
+    const label=(x,y,text,width,fill='#172742')=>{
+      const attrs={x,y,fill,'font-size':13,'font-weight':600,'text-anchor':'middle'};
+      if(text.length*8>width)Object.assign(attrs,{textLength:width,lengthAdjust:'spacingAndGlyphs'});
+      return svg('text',attrs,text);
+    };
+    sides.forEach((links,side)=>{
+      const x=side?462:0;
+      links.forEach((link,j)=>{
+        const y=cy+(j-(links.length-1)/2)*34,c=color(link.risk);
+        const [a,b,start,end]=side?[404,462,cy,y]:[218,276,y,cy];
+        chart.append(
+          svg('path',{d:'M'+a+' '+start+' C'+(a+24)+' '+start+' '+(b-24)+' '+end+' '+(b-6)+' '+end,stroke:c,fill:'none','stroke-width':1.7}),
+          svg('path',{d:'M'+(b-8)+' '+(end-4)+' l8 4 -8 4Z',fill:c}),
+          svg('rect',{x,y:y-14,width:218,height:28,rx:6,fill:'#f6f8fc',stroke:'#dce4ef'}),
+          label(x+49,y+4,link.id,88),label(x+143,y+4,money(link.total),92),
+          svg('circle',{cx:x+200,cy:y,r:5,fill:c})
+        );
+      });
+    });
+    chart.append(svg('rect',{x:276,y:cy-19,width:128,height:38,rx:9,fill:'#244fc8'}),
+      label(340,cy+4,id,115,'white'));
+    const heading=node('div',null,'row');
+    heading.append(node('h2','Граф переводов'+(blocks>1?' · '+(i+1)+' / '+blocks:'')),
+      node('span','Отправители → счёт → получатели','note end'));
+    const legend=node('div',null,'row note');
+    legend.append('Цвет показывает максимальный риск по связи');
+    for(const [key,name] of [['low','Низкий'],['mid','Средний'],['high','Высокий']]){
+      const entry=node('span'),dot=node('i');
+      dot.style.background=palette[key];
+      entry.append(dot,name);
+      legend.append(entry);
+    }
+    figure.append(heading,chart,legend);
+    sheet.append(figure);
+  }
+}
+function printTransactions(id,rows){
+  const table=node('table'),cols=node('colgroup');
+  for(const width of [11,12,13,13,13,7,31]){
+    const col=node('col');
+    col.style.width=width+'%';
+    cols.append(col);
+  }
+  table.append(cols);
+  const head=table.createTHead(),title=node('th','Операции · '+id+'  /  '+fmt(rows.length),'tableTitle');
+  title.colSpan=7;
+  head.insertRow().append(title);
+  const labels=head.insertRow();
+  for(const name of ['ID','Дата и время','Отправитель','Получатель','Сумма, ₸','Риск','Причины']){
+    labels.append(node('th',name));
+  }
+  const body=table.createTBody();
+  for(const t of rows){
+    const row=body.insertRow();
+    for(const value of [t.transaction_id,t.timestamp,...pair(t),fmt(t.amount)])row.insertCell().textContent=value;
+    row.insertCell().append(node('b',t.risk_score,level(t.risk_score)));
+    row.insertCell().textContent=t.reasons.join(' • ');
+  }
+  return table;
+}
+function accountSheet(account){
+  const id=account.account;
+  const rows=report.transactions.filter(t=>pair(t).includes(id)).sort((a,b)=>a.timestamp.localeCompare(b.timestamp));
+  const incoming=flow(rows,id,'receiver_account','sender_account');
+  const outgoing=flow(rows,id,'sender_account','receiver_account');
+  const sheet=node('div'),mast=node('div',null,'row mast'),heading=node('div',null,'row');
+  sheet.id='sheet';
+  mast.append(node('b','TRACE Lite'),node('span','Черновик для аналитика','end'));
+  heading.append(node('h1','Счёт '+id),
+    node('span','Риск '+account.risk_score+'/100 · '+account.risk_level,'end pill '+level(account.risk_score)));
+  sheet.append(mast,heading,node('div','Источник · '+$('source').textContent.replace(/^●\s*/,''),'note'),
+    node('div','Оценка риска помогает выбрать операции для проверки и не является обвинением.','note'));
+  const totals=node('div',null,'totals');
+  for(const [label,group] of [['Входящие',incoming],['Исходящие',outgoing]]){
+    const metric=node('div',label+' · '+fmt(group.count));
+    metric.append(node('b',money(group.total)));
+    totals.append(metric);
+  }
+  sheet.append(totals);
+  if(incoming.count+outgoing.count>rows.length){
+    sheet.append(node('div','Перевод на тот же счёт учтён в обоих направлениях и показан в таблице один раз.','note'));
+  }
+  const reasons=node('ul');
+  for(const reason of account.reasons)reasons.append(node('li',reason));
+  sheet.append(node('h2','Причины оценки'),reasons);
+  printGraph(sheet,id,incoming.links,outgoing.links);
+  sheet.append(printTransactions(id,rows));
+  return sheet;
+}
+function printAccount(account){
+  if($('sheet'))return;
+  pause();
+  const sheet=accountSheet(account);
+  document.body.append(sheet);
+  const title=document.title;
+  document.title='TRACE Lite - '+account.account;
+  const cleanup=()=>{
+    sheet.remove();
+    document.title=title;
+    window.removeEventListener('afterprint',cleanup);
+  };
+  window.addEventListener('afterprint',cleanup);
+  try{window.print()}catch(error){cleanup();throw error}
+}
+
 function details(account){
   const box=$('details'),id=account.account;
   box.replaceChildren();
   const title=node('div',null,'row');
   title.append(node('h2',selected?'Перевод '+selected.transaction_id:'Счёт '+id),badge(selected||account));
+  const download=action(null,()=>printAccount(account));
+  download.id='accountReport';
+  download.disabled=$('upload').disabled;
+  download.title='Все операции счёта '+id+'. В окне печати выберите «Сохранить как PDF».';
+  const icon=svg('svg',{viewBox:'0 0 20 20',fill:'none',stroke:'currentColor','stroke-width':1.7,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true});
+  icon.append(svg('path',{d:'M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4'}));
+  download.append(icon,'Скачать отчёт'+(selected?' · '+id:'')+' (PDF)');
+  title.append(download);
   box.append(title);
   if(selected){
     box.append(node('div',pair(selected).join(' → ')+' · '+money(selected.amount)),node('small',selected.timestamp+' · '+selected.channel+' · '+selected.city));
