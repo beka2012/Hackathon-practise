@@ -53,7 +53,7 @@ tr.selected,button.selected{background:#edf3ff;box-shadow:inset 3px 0 var(--blue
 #canvas{background:radial-gradient(#d6dfed 1px,transparent 1px) 0 0/16px 16px,#f8faff;overflow:auto;border-block:1px solid var(--line)}
 #graph{display:block;width:100%;height:auto}
 g[role]{cursor:pointer}
-g[role]:hover circle{stroke-width:5}
+
 .legend{justify-content:center;gap:16px;padding:10px;border-bottom:1px solid var(--line)}
 i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 #steps button{display:block;width:100%;margin:6px 0;text-align:left;overflow-wrap:anywhere}
@@ -96,7 +96,7 @@ article:nth-child(2){--accent:#7953d9}
 article:nth-child(3){--accent:#008579}
 .metric{display:flex;align-items:center;gap:8px;font-size:13px;color:#475b79}
 .metric svg{width:26px;padding:5px;border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,white);color:var(--accent)}
-article b{display:block;font-size:clamp(21px,2vw,32px);letter-spacing:-.8px;color:#13223f;overflow-wrap:anywhere;line-height:1.3;margin-top:4px}
+article b{display:block;font-size:clamp(23px,2.1vw,34px);letter-spacing:-.8px;color:#13223f;overflow-wrap:anywhere;line-height:1.3;margin-top:4px}
 .spark{position:absolute;bottom:0;left:0;width:100%;height:32px;border-radius:0 0 13px 13px;overflow:hidden}
 .trend,.trendPlot svg{display:block;width:100%;height:100%;color:var(--accent);overflow:visible}
 .stats [role=slider]{touch-action:pan-y;cursor:crosshair}
@@ -224,16 +224,169 @@ article:first-child .trendPopup{left:0;transform:none}
   #sheet td:nth-child(6),#sheet th:nth-child(6){text-align:center}
   #sheet td b{padding:2px 4px;border-radius:4px}
 }
+
+@media screen{
+  :root{
+    --font:Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+    --page:#f2f5fb;--paper:white;--ink:#122542;--secondary:#455b78;--control:#d5dfed;
+    --brand:#295ae0;--wash:#edf3ff;--soft:#f6f9fe;--dots:#d6e1f1;--border-blue:#ccdafa;
+    --shadow:0 2px 4px #102c5405,0 7px 22px -10px #18396b20;
+  }
+  :root[data-theme=dark]{
+    color-scheme:dark;--page:#0b1220;--paper:#141f32;--ink:#edf3ff;--secondary:#c1cfe6;
+    --blue:#80a7ff;--brand:#95b6ff;--wash:#1c3457;--soft:#101b2d;--dots:#263953;
+    --line:#293952;--control:#354762;--border-blue:#36578a;--muted:#a1b3cd;
+    --shadow:0 6px 22px -8px #02071477;
+  }
+  body{background:var(--page);color:var(--ink);font-family:var(--font)}
+  h1,h2{letter-spacing:-.025em;line-height:1.25}
+  .logo{letter-spacing:.045em}
+  button,select,input[type],.linkbtn{font-family:var(--font)}
+  button,select,input[type=search],.linkbtn{border-color:var(--control);background-color:var(--paper);color:var(--ink)}
+  button:hover,select:hover,.linkbtn:hover{background:var(--wash);color:var(--brand)}
+  button.primary,button.primary:hover{color:white;background:linear-gradient(115deg,#376cf6,#2651d8);border-color:#3462e5;box-shadow:0 3px 9px #285de026}
+  header button#theme{display:grid;place-items:center;padding:0;width:36px;height:36px;flex:none;border:1px solid #ffffff38;background:#ffffff0c;color:#e4edff;border-radius:10px}
+  #theme svg{width:19px;height:19px}
+  #theme[aria-pressed=false] svg+svg,#theme[aria-pressed=true] svg:first-child{display:none}
+  header button#theme:hover{background:#ffffff22}
+  td,th{border-color:var(--line)}
+  th{background:var(--soft)}
+  td button,th button{background:transparent;border:none;color:inherit}
+  td button{color:var(--brand);font-weight:650}
+  tbody tr:hover,tbody tr.selected,button.selected{background:var(--wash)}
+  section,article,.card{background:var(--paper);box-shadow:var(--shadow);border-radius:16px}
+  #canvas,.graphwrap{background:radial-gradient(var(--dots) .9px,transparent 1px) 0 0/18px 18px,var(--soft)}
+}
+
+@media screen{
+  .top{background:linear-gradient(105deg,#0f1f3c,#142949);box-shadow:0 2px 8px #0b1c3312}
+  [data-theme=dark] .top{background:#101b2e;box-shadow:inset 0 -1px var(--line)}
+  #demo,#cryptoOpen{color:#edf3ff;background:#ffffff0b;border-color:#ffffff38}
+  #cryptoOpen span{font-weight:400;color:#c0cfe6;margin-left:-3px}
+  #demo:hover,#cryptoOpen:hover{background:#ffffff22}
+  .title button,#cryptoOpen{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:9px}
+  .title svg,#cryptoOpen svg{width:16px;height:16px}
+  #source{max-width:28vw}
+  .grid, .stats{gap:clamp(10px,1.15vw,20px)}
+  article:not(#risks){
+    background:linear-gradient(210deg,color-mix(in srgb,var(--accent) 8%,var(--paper)),var(--paper) 66%);
+    box-shadow:var(--shadow),inset 0 1px #ffffff20;
+  }
+  .metric{font-size:14px;color:var(--secondary);gap:10px}
+  .metric svg{width:30px;padding:6px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
+  article b{color:var(--ink);font-weight:700;letter-spacing:-.035em}
+  .spark{border-radius:0 0 15px 15px}
+  .stats .exploring{box-shadow:0 4px 22px color-mix(in srgb,var(--accent) 15%,transparent)}
+  .trendPanel{background:var(--paper);box-shadow:0 16px 45px -12px #081b414d}
+  .trendHeading,#ring text{color:var(--ink);fill:var(--ink)}
+  .trendPlot{background-image:linear-gradient(var(--line) 1px,transparent 1px)}
+  #riskList button{background:transparent;color:var(--ink);border-color:transparent}
+  #riskList button:hover,#riskList [aria-pressed=true],#mode,#details #accountReport{background:var(--wash);color:var(--brand);border-color:var(--border-blue)}
+  #mode:hover,#details #accountReport:hover{border-color:var(--blue)}
+  #details button,#stepLabel{color:var(--brand)}
+  #player{background:var(--soft)}
+  #info{color:var(--secondary)}
+  nav button{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted)}
+  nav button:hover{background:none;color:var(--brand)}
+  nav button.active{border-color:var(--blue);color:var(--brand)}
+  input[type=search]::placeholder{color:var(--muted)}
+  #rows .money{font-weight:650}
+  @media(min-width:1251px){
+    #rows td:not(:last-child),#groupRows td{font-size:14px}
+    #rows td:first-child button{font-weight:600}
+  }
+  #head th:nth-child(3):has(button){text-align:right}
+  #rows td:last-child,#head th:last-child{text-align:center}
+  .pill{border-radius:7px;font-weight:650}
+  [data-theme=dark] article{--accent:#80a7ff}
+  [data-theme=dark] article:nth-child(2){--accent:#b296ff}
+  [data-theme=dark] article:nth-child(3){--accent:#38d8bb}
+  [data-theme=dark] .high{color:#ff94a7;background:#482537}
+  [data-theme=dark] .mid,[data-theme=dark] #notice:not(:empty){color:#ffce79;background:#44331d}
+  [data-theme=dark] .low{color:#60e5c5;background:#103c39}
+  [data-theme=dark] #track button:not(.past,[aria-current],:hover)::before{background:var(--control)}
+  [data-theme=dark] #track .past::before{background:#466db7}
+  .graphHeader svg{width:21px;color:var(--blue)}
+  .graphFrame{position:relative}
+  #graph{background:radial-gradient(ellipse at center,#447cff0b,transparent 70%)}
+  #graph .accountLabel{fill:var(--ink);stroke:var(--soft)}
+  #graph .focusRing{stroke:var(--blue);fill:var(--wash)}
+  #graph .vertex{stroke:var(--paper)}
+  #graph .mutedLink{opacity:.25}
+  #graph .inspecting .vertex{stroke:var(--ink);stroke-width:2.5}
+  #graph .edge.inspecting{stroke-width:3;opacity:1}
+  #graph .edge.activeEdge{opacity:1}
+  #graph .edge.selectedEdge{stroke:var(--blue)}
+  #arrowSelected path{fill:var(--blue)}
+  #current text:first-child{fill:var(--brand)}
+  #current text:last-child{fill:var(--secondary)}
+  #graphTip{position:absolute;top:10px;left:10px;pointer-events:none;border-radius:11px;background:var(--paper);padding:10px 13px;border:1px solid var(--control);box-shadow:0 4px 18px #091e4226;max-width:calc(100% - 20px);font-size:12px;overflow-wrap:anywhere;color:var(--secondary)}
+  #graphTip div{display:flex;justify-content:space-between;gap:14px}
+  #graphTip b{color:var(--ink);font-weight:600}
+  #graphTip strong{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+  #graphTip.right{left:auto;right:10px}
+  #graphTip.bottom{top:auto;bottom:10px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  #graph .edge,#graph g[role]{transition:opacity .16s ease}
+  .stats article,button{transition:border-color .16s,box-shadow .16s,background-color .16s}
+  .stats article b{animation:reveal .28s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(3px)}}
+}
+@media screen and (max-width:1250px){
+  header{gap:10px}header small{display:none}
+  .metric{font-size:13px;gap:7px}
+  .metric svg{width:26px;padding:5px}
+  .grid,.stats{gap:10px}
+}
+@media screen and (max-width:990px){
+  header{gap:8px}
+  #source{order:4;width:100%;max-width:none}
+  #cryptoOpen{margin-left:auto}
+  #demo{margin-left:0}
+}
+@media screen and (max-width:720px){
+  .title button,#cryptoOpen{gap:5px;padding:8px 6px;font-size:12px}
+  .title svg{width:14px}
+  .stats{gap:8px}
+  #theme{order:1}
+  #demo{margin-left:auto}
+  #cryptoOpen{order:2;margin:0}
+  #source{order:3;width:auto;margin-left:0;flex:1;min-width:145px}
+  header{gap:7px}
+}
+@media screen and (max-width:385px){
+  .logo{font-size:17px;gap:4px}.logo svg{width:28px}
+  #demo{font-size:12px;padding:8px}
+  .metric{font-size:12px}
+  .title button{font-size:11px}
+}
 </style>
 <body>
 <div class="top"><header>
 <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#386aff"/><path d="M8 23L16 11L26 19" fill="none" stroke="white" stroke-width="2.5"/><g fill="white"><circle cx="8" cy="23" r="3.3"/><circle cx="16" cy="11" r="3.3"/><circle cx="26" cy="19" r="3.3"/></g></svg> TRACE <span>Lite</span></div>
-<small>Рабочее место аналитика</small><span class="end" id="source"></span><button id="cryptoOpen" type="button" onclick="window.open('/crypto','_blank','noopener')">Крипто-связи (учебные данные)</button><button id="demo">Демо-данные</button>
-</header></div>
+<small>Рабочее место аналитика</small><span class="end" id="source"></span><button id="cryptoOpen" type="button" onclick="window.open('/crypto','_blank','noopener')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6m-4-3 1.5-1.5a5 5 0 0 1 7 7L18 13m-5 5-1.5 1.5a5 5 0 0 1-7-7L6 11"/></svg>Крипто-связи <span>(учебные данные)</span></button><button id="demo">Демо-данные</button>
+<button type="button" id="theme" aria-label="Тёмная тема" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></header></div>
+<script>
+{
+  const button=document.getElementById('theme');
+  function setTheme(dark){
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    button.setAttribute('aria-pressed',dark);
+    button.title=dark?'Включить светлую тему':'Включить тёмную тему';
+  }
+  try{setTheme(localStorage.getItem('trace-theme')==='dark')}catch{setTheme(false)}
+  button.onclick=()=>{
+    setTheme(document.documentElement.dataset.theme!=='dark');
+    try{localStorage.setItem('trace-theme',document.documentElement.dataset.theme)}catch{}
+  };
+  window.addEventListener('storage',e=>{if(e.key==='trace-theme')setTheme(e.newValue==='dark')});
+}
+</script>
 <main>
 <div class="row title"><h1>Анализ переводов</h1>
 <div class="row end"><input type="file" id="file" accept=".csv" hidden>
-<button id="upload">↑ &nbsp; Загрузить CSV</button><button id="download" class="primary" disabled>↓ &nbsp; Экспорт results.csv</button></div></div>
+<button id="upload"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Загрузить CSV</button><button id="download" class="primary" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Экспорт results.csv</button></div></div>
 <div role="status" id="notice"></div>
 <div id="workspace" hidden>
 <div class="stats" id="stats"></div>
@@ -264,15 +417,18 @@ article:first-child .trendPopup{left:0;transform:none}
 </div>
 </section>
 <section id="panel">
-<div class="row pad graphHeader"><h2 id="graphTitle">Граф переводов</h2><button class="end" id="mode"></button></div>
+<div class="row pad graphHeader"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M7 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0m15 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M6 15.5l4-8m3 0 5 8M7 18h10"/></svg><h2 id="graphTitle">Граф переводов</h2><button class="end" id="mode"></button></div>
 <div class="row pad graphControls">
 <select id="account" aria-label="Счёт"></select>
 <select id="depth" aria-label="Глубина"><option value="1">1 шаг</option><option value="2">2 шага</option></select>
 <select id="limit" aria-label="Лимит переводов"><option value="14">До 14</option><option value="7">До 7</option><option value="all">Все</option></select>
 <select id="paths" aria-label="Маршрут"></select>
 <div class="end"><button id="minus" aria-label="Уменьшить">−</button> <button id="fit" title="Сбросить масштаб">100%</button> <button id="plus" aria-label="Увеличить">+</button></div></div>
-<div class="row pad graphInfo"><small id="info"></small><small class="end">Увеличьте граф и перетащите его</small></div>
-<div id="canvas"><svg id="graph" aria-label="Граф связей"></svg></div>
+<div class="row pad graphInfo"><small id="info"></small><small class="end" id="graphHint"></small></div>
+<div class="graphFrame">
+  <div id="canvas"><svg id="graph" aria-label="Граф связей"></svg></div>
+  <div id="graphTip" hidden></div>
+</div>
 <div id="player" hidden>
   <div class="row">
     <span id="stepLabel"></span><span id="stepPair"></span><small id="stepValue" hidden></small>
@@ -637,6 +793,7 @@ function changeTab(id){
     selected=route=null;
     updatePlayer([],false);
     for(const button of $('riskList').children)button.setAttribute('aria-pressed',false);
+    clearInspection();
     if(groups.length)showGroup(groupIndex);
     else{
       graph.replaceChildren();
@@ -976,13 +1133,16 @@ function svg(tag,attrs={},text){
   return n;
 }
 const graph=$('graph');
+let clearInspection=()=>{};
 let zoom=1,panX=0,panY=0,drag;
 function transform(scale=zoom){
+  clearInspection();
   zoom=Math.min(12,Math.max(1,scale));
   panX=Math.max(-300*(zoom-1),Math.min(300*(zoom-1),panX));
   panY=Math.max(-185*(zoom-1),Math.min(185*(zoom-1),panY));
   graph.setAttribute('viewBox',[-(300+panX)/zoom,-(185+panY)/zoom,600/zoom,370/zoom].join(' '));
   $('stepValue').hidden=zoom===1;
+  $('graphHint').textContent=zoom>1?'Перетащите граф для просмотра':matchMedia('(hover: hover)').matches?'Наведите на счёт или стрелку':'Нажмите на счёт или стрелку';
   $('fit').textContent=Math.round(zoom*100)+'%';
   $('minus').disabled=zoom<=1;
   $('plus').disabled=zoom>=12;
@@ -1043,7 +1203,75 @@ function draw(sameRoute=false){
   drawNetwork(id,shown,links,sameRoute);
   details(accounts.get(id));
 }
+
+// Highlight only direct neighbours and transfers visible at the current depth and limit.
+function inspectNetwork(vertices,connections,dense){
+  const tip=$('graphTip');
+  const pulses=svg('g',{class:'pulses','pointer-events':'none'});
+  graph.append(pulses);
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  let current=null;
+  function inspect(target){
+    if(current===target)return;
+    current=target;
+    tip.hidden=true;
+    pulses.replaceChildren();
+    const id=vertices.get(target),group=connections.get(target);
+    const neighbors=new Set(),related=[];
+    for(const [edge,items] of connections){
+      const active=items===group||pair(items[0]).includes(id);
+      edge.classList.toggle('mutedLink',!!target&&!active);
+      edge.classList.toggle('inspecting',active);
+      if(!active)continue;
+      pair(items[0]).forEach(a=>neighbors.add(a));
+      related.push(...items);
+      if(!dense&&!playback&&!reducedMotion.matches){
+        const dot=svg('circle',{r:4.5,fill:edge.getAttribute('stroke'),stroke:'var(--paper)','stroke-width':1.6});
+        const move=svg('animateMotion',{path:edge.getAttribute('d'),dur:'1.25s',begin:'indefinite'});
+        dot.append(move);
+        pulses.append(dot);
+        move.addEventListener('endEvent',()=>dot.remove(),{once:true});
+        move.beginElement();
+      }
+    }
+    for(const [vertex,a] of vertices){
+      vertex.classList.toggle('mutedLink',!!target&&a!==id&&!neighbors.has(a));
+      vertex.classList.toggle('inspecting',vertex===target);
+    }
+    if(!target)return;
+    const amount=rows=>money(rows.reduce((sum,t)=>sum+t.amount,0));
+    if(group){
+      const t=group[0];
+      tip.replaceChildren(node('strong',pair(t).join(' → ')),node('div',amount(group)+' · '+(group.length===1?t.timestamp:'Операций: '+fmt(group.length))),
+        node('div',group.length===1?t.transaction_id+' · Риск '+t.risk_score+'/100':'Макс. риск '+Math.max(...group.map(r=>r.risk_score))+'/100'));
+    }else{
+      const incoming=related.filter(t=>t.receiver_account===id);
+      const outgoing=related.filter(t=>t.sender_account===id);
+      const line=(label,rows)=>{
+        const row=node('div',label+' · '+rows.length);
+        row.append(node('b',amount(rows)));
+        return row;
+      };
+      tip.replaceChildren(node('strong',id+' · Риск '+accounts.get(id).risk_score+'/100'),
+        node('small','Переводы на графе'),line('Входящие',incoming),line('Исходящие',outgoing));
+    }
+    const frame=tip.parentElement.getBoundingClientRect(),box=target.getBoundingClientRect();
+    tip.classList.toggle('right',box.left+box.width/2<frame.left+frame.width/2);
+    tip.classList.toggle('bottom',box.top+box.height/2<frame.top+frame.height/2);
+    tip.hidden=false;
+  }
+  graph.onpointerover=e=>{
+    if(e.pointerType==='touch'||e.buttons)return;
+    inspect(e.target.matches('.edgeHit')?e.target.nextElementSibling:e.target.closest('g[role],.edge'));
+  };
+  graph.onfocusin=e=>{if(e.target.matches(':focus-visible'))inspect(e.target.closest('g[role]'))};
+  clearInspection=()=>inspect(null);
+  graph.onpointerleave=graph.onfocusout=clearInspection;
+  graph.onkeydown=e=>{if(e.key==='Escape')inspect(null)};
+}
 function drawNetwork(id,shown,links,keepView=false){
+  clearInspection();
+  const vertices=new Map(),connections=new Map();
   graph.replaceChildren();
   if(!keepView)transform(1);
   const centered=id!==null&&!route;
@@ -1073,9 +1301,10 @@ function drawNetwork(id,shown,links,keepView=false){
     const [x,y]=positions.get(t.sender_account),[u,v]=positions.get(t.receiver_account);
     const len=Math.hypot(u-x,v-y)||1,dx=(u-x)/len,dy=(v-y)/len;
     const offset=edges.has(JSON.stringify(pair(t).reverse()))?5:0;
+    const bend=dense?0:Math.min(24,len*(offset ? .09 : .045));
     const radius=dense?6:21;
     const stroke=t===selected?'#315ee8':color(t.risk_score);
-    const arrow='arrow'+stroke.slice(1);
+    const arrow=t===selected?'arrowSelected':'arrow'+stroke.slice(1);
     if(!$(arrow)){
       const marker=svg('marker',{id:arrow,markerWidth:6,markerHeight:6,refX:5,refY:3,orient:'auto'});
       marker.append(svg('path',{d:'M0 0L6 3L0 6Z',fill:stroke}));
@@ -1083,34 +1312,45 @@ function drawNetwork(id,shown,links,keepView=false){
     }
     const d=t.sender_account===t.receiver_account?
       'M'+(x-radius)+' '+y+'c-40 -55 '+(radius*2+40)+' -55 '+radius*2+' 0':
-      'M'+(x+dx*radius-dy*offset)+' '+(y+dy*radius+dx*offset)+' L'+(u-dx*radius-dy*offset)+' '+(v-dy*radius+dx*offset);
+      'M'+(x+dx*radius-dy*offset)+' '+(y+dy*radius+dx*offset)+' Q'+((x+u)/2-dy*bend)+' '+((y+v)/2+dx*bend)+' '+(u-dx*radius-dy*offset)+' '+(v-dy*radius+dx*offset);
     const edge=svg('path',{d,fill:'none',stroke,'stroke-width':t===selected?3:dense?0.8:2,opacity:dense?.55:1,'marker-end':'url(#'+arrow+')'});
+    connections.set(edge,group);
+    edge.classList.add('edge');
+    if(t===selected)edge.classList.add('selectedEdge');
     edge.append(svg('title',{},group.map(r=>r.transaction_id+' · '+money(r.amount)+' · '+r.risk_score+'/100').join('\n')));
     edge.onclick=()=>route?jump(links.indexOf(t)):focusAccount(t.sender_account,t);
     if(route&&t===selected){
       edge.classList.add('activeEdge');
       graph.append(svg('path',{d,fill:'none',stroke,'stroke-width':11,opacity:.12,'pointer-events':'none'}));
       if(playback&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-        motion=svg('circle',{id:'motion',r:6,fill:stroke,stroke:'white','stroke-width':2,'pointer-events':'none'});
+        motion=svg('circle',{id:'motion',r:6,fill:'var(--blue)',stroke:'white','stroke-width':2,'pointer-events':'none'});
         motion.append(svg('animateMotion',{path:d,dur:'2.1s',begin:'indefinite',fill:'freeze'}));
       }
     }
-    graph.append(edge);
+    if(!dense){
+      // The transparent stroke extends the hit area without changing the arrow.
+      const hit=svg('path',{d,fill:'none',stroke:'transparent','stroke-width':13,cursor:'pointer'});
+      hit.onclick=edge.onclick;
+      hit.classList.add('edgeHit');
+      graph.append(hit,edge);
+    }else graph.append(edge);
   }
   for(const [a,[x,y]] of positions){
     const score=accounts.get(a).risk_score,c=color(score);
     const g=svg('g',{transform:'translate('+x+' '+y+')',role:'button',tabindex:0,'aria-label':a+' · '+score});
-    g.append(svg('title',{},a+' · '+score+'/100'));
-    if(a===id)g.append(svg('circle',{r:dense?10:26,fill:'#dce7ff',stroke:'#315ee8','stroke-width':2}));
-    g.append(svg('circle',{r:dense?5:18,fill:c,stroke:'white','stroke-width':2}));
+    vertices.set(g,a);
+    if(!dense)g.append(svg('circle',{r:23,fill:c,opacity:.12}));
+    if(a===id)g.append(svg('circle',{class:'focusRing',r:dense?10:26,fill:'#dce7ff',stroke:'#315ee8','stroke-width':2}));
+    g.append(svg('circle',{class:'vertex',r:dense?5:18,fill:c,stroke:'white','stroke-width':2}));
     const label={'text-anchor':'middle','font-weight':650};
     if(!dense)g.append(svg('text',{...label,y:5,fill:'white','font-size':13},score));
-    const labelY=id===null&&y<0?-28:37;
-    g.append(svg('text',{...label,y:dense?12:labelY,fill:'#1c3452','font-size':dense?5:13,stroke:'#f8faff','stroke-width':dense?1:4,'paint-order':'stroke'},a.length>12?a.slice(0,10)+'…':a));
+    const labelY=y < -10 ? -28 : 37;
+    g.append(svg('text',{...label,class:'accountLabel',y:dense?12:labelY,fill:'#1c3452','font-size':dense?5:13,stroke:'#f8faff','stroke-width':dense?1:4,'paint-order':'stroke'},a.length>12?a.slice(0,10)+'…':a));
     g.onclick=()=>focusAccount(a);
     g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusAccount(a)}};
     graph.append(g);
   }
+  inspectNetwork(vertices,connections,dense);
   if(route){
     if(motion){
       graph.append(motion);

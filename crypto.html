@@ -31,8 +31,76 @@ button.primary:hover{filter:brightness(1.12)}button:focus-visible,select:focus-v
 footer{margin:18px 0;color:var(--muted);font-size:12px}[hidden]{display:none!important}
 @media(max-width:1100px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){main{padding:16px 12px}.files,.stats{grid-template-columns:1fr 1fr}.files{grid-template-columns:1fr}.stat{padding:10px}.grid{display:block}.grid .card{margin-bottom:12px}table{min-width:430px}.back{margin:0}h1{font-size:23px}}
+
+@media screen{
+  :root{
+    --font:Inter,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+    --page:#f2f5fb;--paper:white;--ink:#122542;--secondary:#455b78;--control:#d5dfed;
+    --brand:#295ae0;--wash:#edf3ff;--soft:#f6f9fe;--dots:#d6e1f1;--border-blue:#ccdafa;
+    --shadow:0 2px 4px #102c5405,0 7px 22px -10px #18396b20;
+  }
+  :root[data-theme=dark]{
+    color-scheme:dark;--page:#0b1220;--paper:#141f32;--ink:#edf3ff;--secondary:#c1cfe6;
+    --blue:#80a7ff;--brand:#95b6ff;--wash:#1c3457;--soft:#101b2d;--dots:#263953;
+    --line:#293952;--control:#354762;--border-blue:#36578a;--muted:#a1b3cd;
+    --shadow:0 6px 22px -8px #02071477;
+  }
+  body{background:var(--page);color:var(--ink);font-family:var(--font)}
+  h1,h2{letter-spacing:-.025em;line-height:1.25}
+  .logo{letter-spacing:.045em}
+  button,select,input[type],.linkbtn{font-family:var(--font)}
+  button,select,input[type=search],.linkbtn{border-color:var(--control);background-color:var(--paper);color:var(--ink)}
+  button:hover,select:hover,.linkbtn:hover{background:var(--wash);color:var(--brand)}
+  button.primary,button.primary:hover{color:white;background:linear-gradient(115deg,#376cf6,#2651d8);border-color:#3462e5;box-shadow:0 3px 9px #285de026}
+  header button#theme{display:grid;place-items:center;padding:0;width:36px;height:36px;flex:none;border:1px solid #ffffff38;background:#ffffff0c;color:#e4edff;border-radius:10px}
+  #theme svg{width:19px;height:19px}
+  #theme[aria-pressed=false] svg+svg,#theme[aria-pressed=true] svg:first-child{display:none}
+  header button#theme:hover{background:#ffffff22}
+  td,th{border-color:var(--line)}
+  th{background:var(--soft)}
+  td button,th button{background:transparent;border:none;color:inherit}
+  td button{color:var(--brand);font-weight:650}
+  tbody tr:hover,tbody tr.selected,button.selected{background:var(--wash)}
+  section,article,.card{background:var(--paper);box-shadow:var(--shadow);border-radius:16px}
+  #canvas,.graphwrap{background:radial-gradient(var(--dots) .9px,transparent 1px) 0 0/18px 18px,var(--soft)}
+}
+
+@media screen{
+  .filebox,.delta span{background:var(--soft);border-color:var(--control)}
+  .bankInfo,.tag,.unique{background:var(--wash);color:var(--brand)}
+  .filebox input[type=file]{background:var(--paper);color:var(--ink);border-color:var(--control)}
+  .fileline button,.candidate button,.legend b{color:var(--brand)}
+  .candidate strong{color:var(--ink)}
+  .status:not(.error),.legend{color:var(--secondary)}
+  .stat{border-radius:14px;background:linear-gradient(210deg,color-mix(in srgb,var(--accent) 8%,var(--paper)),var(--paper) 66%)}
+  [data-theme=dark] :is(.warning,.ambiguous){background:#3c3021;color:#ffce79;border-color:#69512d}
+  [data-theme=dark] .none{background:#293952;color:var(--secondary)}
+  [data-theme=dark] .status.error{color:#ff94a7}
+  [data-theme=dark] .legend .wallet{color:#bfabff}
+  [data-theme=dark] .legend .dash{color:#ffce79}
+  [data-theme=dark] #cryptoGraph rect{fill:var(--paper)}
+  [data-theme=dark] #cryptoGraph text{fill:var(--ink)}
+  [data-theme=dark] #cryptoGraph text[stroke]{stroke:var(--soft)}
+  [data-theme=dark] #cryptoGraph text[fill="#986819"]{fill:#ffce79}
+}
 </style>
-<header><div class="logo">TRACE <span>Lite</span></div><small>Учебный модуль · отдельно от банковского риска</small><a class="back" href="/">← Основной анализ</a></header>
+<header><div class="logo">TRACE <span>Lite</span></div><small>Учебный модуль · отдельно от банковского риска</small><a class="back" href="/">← Основной анализ</a><button type="button" id="theme" aria-label="Тёмная тема" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></header>
+<script>
+{
+  const button=document.getElementById('theme');
+  function setTheme(dark){
+    document.documentElement.dataset.theme=dark?'dark':'light';
+    button.setAttribute('aria-pressed',dark);
+    button.title=dark?'Включить светлую тему':'Включить тёмную тему';
+  }
+  try{setTheme(localStorage.getItem('trace-theme')==='dark')}catch{setTheme(false)}
+  button.onclick=()=>{
+    setTheme(document.documentElement.dataset.theme!=='dark');
+    try{localStorage.setItem('trace-theme',document.documentElement.dataset.theme)}catch{}
+  };
+  window.addEventListener('storage',e=>{if(e.key==='trace-theme')setTheme(e.newValue==='dark')});
+}
+</script>
 <main>
 <div class="row"><h1>Крипто-связи (учебные данные)</h1><span class="tag">Бонус 02 · эксперимент</span></div>
 <p class="muted">Поиск кандидатов на связь банковских и синтетических крипто-переводов по сумме и времени.</p>
