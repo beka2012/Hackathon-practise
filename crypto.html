@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRACE Lite · Крипто-связи</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172742;font:14px/1.45 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+:root{--blue:#315ee8;--line:#dfe6f1;--muted:#61708a}
+header{background:#101f39;color:white;padding:16px 3.5vw;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:800;letter-spacing:1px}.logo span{color:#9abaff;font-weight:500}
+header small{color:#c3cee3}.back{margin-left:auto;color:#d9e6ff;text-decoration:none;font-weight:600}
+main{padding:22px 3.5vw;max-width:1750px;margin:auto}
+h1{font-size:27px;letter-spacing:-.6px;margin:0}h2{font-size:17px;margin:0}h3{font-size:14px;margin:0}p{margin:8px 0}small,.muted{color:var(--muted);font-size:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 4px #1b396005;min-width:0;overflow:hidden}
+.pad{padding:15px 18px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.end{margin-left:auto}
+.tag{background:#e7edff;color:#244fc8;border-radius:6px;padding:4px 9px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.warning{border:1px solid #e8d9b3;background:#fff9e9;color:#795715;padding:12px 15px;border-radius:9px;margin:13px 0 17px}
+button,select,input[type=file],.linkbtn{border:1px solid #d7dfeb;border-radius:8px;padding:9px 13px;background:white;color:#293b57;font:600 13px "Segoe UI",sans-serif;cursor:pointer;max-width:100%;text-decoration:none}
+button:hover,.linkbtn:hover{background:#edf3ff;color:#244fc8}button:disabled{opacity:.48;cursor:default}button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+button.primary:hover{filter:brightness(1.12)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #719aff;outline-offset:2px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.filebox{border:1px dashed #c6d5f0;background:#f8faff;border-radius:10px;padding:12px;min-width:0}.filebox label{display:block;font-weight:650;margin-bottom:6px}.filebox input{width:100%;font-weight:400;min-width:0}.filebox small{display:block;overflow-wrap:anywhere}.fileline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fileline small{flex:1;min-width:110px}.fileline button{flex:none}.candidate button{margin:3px 5px 0 0;padding:5px 8px;font-size:12px;color:#244fc8}
+.status{margin:10px 0 0;min-height:20px;font-weight:600;color:#36577f}.status.error{color:#ab2441}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0}.stat{padding:15px 18px;border-top:3px solid var(--accent,#315ee8)}.stat strong{display:block;font-size:27px;line-height:1.25}.stat small{font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(390px,1fr) minmax(510px,1.25fr);gap:16px;align-items:start}
+.scroll{overflow:auto;max-height:520px}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}td,th{padding:11px 12px;border-bottom:1px solid #edf0f5;vertical-align:top;overflow-wrap:anywhere}th{background:#f7f9fc;color:var(--muted);font-size:12px;position:sticky;top:0;white-space:nowrap}td button{padding:0;border:0;background:none;color:#284787;text-align:left;overflow-wrap:anywhere;font-weight:700}tbody tr{cursor:pointer}tbody tr:hover,tbody tr.selected{background:#edf3ff}tbody tr.selected{box-shadow:inset 3px 0 var(--blue)}
+.pill{display:inline-block;border-radius:6px;padding:4px 8px;font-weight:650;font-size:12px;white-space:nowrap}.unique{background:#e3edff;color:#244fc8}.ambiguous{background:#fff2d8;color:#935000}.none{background:#edf0f4;color:#566478}
+.detail-top{border-bottom:1px solid var(--line)}.bankInfo{background:#f0f5ff;border-radius:9px;padding:12px;margin-top:12px;overflow-wrap:anywhere}
+.graphwrap{padding:8px;background:radial-gradient(#d6dfed 1px,transparent 1px) 0 0/16px 16px,#f8faff;overflow:auto;border-block:1px solid var(--line);max-height:480px}
+#cryptoGraph{display:block;width:100%;height:auto;min-width:530px;font-family:"Segoe UI",sans-serif}.legend{justify-content:center;padding:10px;border-bottom:1px solid var(--line);font-size:12px;color:#516482}.legend b{color:#244fc8}.legend .wallet{color:#7651bf}.legend .dash{color:#b47c16}
+.candidates{max-height:520px;overflow:auto}.candidate{padding:12px;border:1px solid var(--line);border-radius:9px;margin-top:9px;overflow-wrap:anywhere}.candidate strong{color:#304888}.delta{margin-top:7px;display:flex;gap:8px;flex-wrap:wrap}.delta span{background:#f1f4f9;padding:5px 8px;border-radius:6px;font-weight:600}
+footer{margin:18px 0;color:var(--muted);font-size:12px}[hidden]{display:none!important}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){main{padding:16px 12px}.files,.stats{grid-template-columns:1fr 1fr}.files{grid-template-columns:1fr}.stat{padding:10px}.grid{display:block}.grid .card{margin-bottom:12px}table{min-width:430px}.back{margin:0}h1{font-size:23px}}
+</style>
+<header><div class="logo">TRACE <span>Lite</span></div><small>Учебный модуль · отдельно от банковского риска</small><a class="back" href="/">← Основной анализ</a></header>
+<main>
+<div class="row"><h1>Крипто-связи (учебные данные)</h1><span class="tag">Бонус 02 · эксперимент</span></div>
+<p class="muted">Поиск кандидатов на связь банковских и синтетических крипто-переводов по сумме и времени.</p>
+<div class="warning"><strong>Только учебные данные.</strong> Возможная связь не означает доказанный перевод, принадлежность кошелька или мошенничество. Модуль не меняет баллы риска и не обращается к блокчейну.</div>
+<section class="card pad">
+<div class="row"><h2>1. Пара исходных CSV</h2><button id="loadPair" class="end">Парный демо-набор</button></div>
+<div class="files">
+<div class="filebox"><label for="bankFile">Банковские переводы · CSV</label><div class="fileline"><input id="bankFile" type="file" accept=".csv,text/csv" hidden><button id="bankPick" type="button">Выбрать CSV</button><small id="bankSource">Файл не выбран</small></div></div>
+<div class="filebox"><label for="cryptoFile">Крипто-переводы · CSV</label><div class="fileline"><input id="cryptoFile" type="file" accept=".csv,text/csv" hidden><button id="cryptoPick" type="button">Выбрать CSV</button><small id="cryptoSource">Файл не выбран</small></div></div>
+</div>
+<div class="row"><button class="primary" id="analyzePair" disabled>Найти кандидатов</button><a class="linkbtn" href="/crypto-demo-bank.csv" download>↓ Демо банк</a><a class="linkbtn" href="/crypto-demo-wallets.csv" download>↓ Демо крипто</a><small class="end">Пороги: ±15 мин · до 1% суммы, максимум 1 000 ₸</small></div>
+<div id="cryptoStatus" class="status" role="status" aria-live="polite">Загрузите два синтетических файла или выберите парное демо.</div>
+</section>
+<div id="cryptoWorkspace" hidden>
+<div class="stats" id="cryptoStats"></div>
+<div class="grid">
+<section class="card">
+<div class="pad"><div class="row"><h2>2. Кандидаты</h2><button class="end" id="exportCrypto">↓ Справка CSV</button></div><p class="muted" id="pairSummary"></p>
+<select id="cryptoFilter" aria-label="Фильтр кандидатов"><option value="all">Все банковские операции</option><option value="unique">Один кандидат для проверки</option><option value="ambiguous">Неоднозначные варианты</option><option value="none">Без совпадений · банк</option><option value="unmatchedCrypto">Без совпадений · крипто</option></select></div>
+<div class="scroll"><table aria-label="Список переводов"><thead><tr><th>Операция</th><th>Сумма, ₸</th><th>Статус</th></tr></thead><tbody id="cryptoRows"></tbody></table></div>
+<div class="pad muted" id="cryptoCount"></div>
+</section>
+<section class="card" id="cryptoDetail">
+<div class="pad detail-top"><div class="row"><h2>3. Детали и схема</h2><span id="detailStatus" class="pill end"></span></div><div id="selectedTransfer" class="bankInfo"></div></div>
+<div class="graphwrap"><svg id="cryptoGraph" role="img" aria-label="Направления исходных переводов и возможные связи"></svg></div>
+<div class="row legend"><span><b>●</b> Счёт</span><span><b class="wallet">◆</b> Кошелёк</span><span>→ Перевод из CSV</span><span><b class="dash">- - -</b> Возможная связь</span></div>
+<div class="pad candidates" id="cryptoCandidates"></div>
+</section>
+</div></div>
+<footer>TRACE Lite · учебные синтетические данные. Разница: крипто минус банк. Время обоих CSV должно быть в одной условной временной шкале. Варианты не ранжируются как вероятность.</footer>
+</main>
+<script src="/crypto.js" defer></script>
+</html>
