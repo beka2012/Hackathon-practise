@@ -26,8 +26,9 @@ def load_csv(content: str):
                     raise ValueError("Обязательное поле пустое")
                 tid=row["transaction_id"].strip()
                 a=row["sender_account"].strip(); b=row["receiver_account"].strip()
-                if tid in ids: raise ValueError("Повторяющийся transaction_id")
-                amount=float(row["amount"].strip())
+                if tid in ids: raise ValueError(f"Повторяющийся ID транзакции: {tid}")
+                try: amount=float(row["amount"].strip())
+                except ValueError: raise ValueError("Сумма должна быть числом") from None
                 if not math.isfinite(amount) or amount<=0 or amount>1e15:
                     raise ValueError("Сумма должна быть конечным положительным числом не больше 10^15")
                 age=int(row["sender_account_age_days"].strip())
@@ -35,7 +36,8 @@ def load_csv(content: str):
                 raw_dt=row["timestamp"].strip()
                 if len(raw_dt)<19 or raw_dt[10] not in (" ","T"):
                     raise ValueError("Ожидается дата и время YYYY-MM-DD HH:MM:SS")
-                dt=datetime.fromisoformat(raw_dt)
+                try: dt=datetime.fromisoformat(raw_dt)
+                except ValueError: raise ValueError("Некорректная дата или время: ожидается YYYY-MM-DD HH:MM:SS") from None
                 if dt.tzinfo is not None: raise ValueError("Укажите время без часового пояса")
                 ids.add(tid)
                 rows.append(dict(transaction_id=tid,timestamp=dt.isoformat(sep=" "),sender_account=a,receiver_account=b,amount=amount,channel=row["channel"].strip(),city=row["city"].strip(),sender_account_age_days=age,dt=dt))

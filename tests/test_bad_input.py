@@ -34,6 +34,12 @@ class BadInputTests(unittest.TestCase):
             with self.subTest(name=name):
                 with self.assertRaises(ValueError) as e: load_csv(raw)
                 self.assertTrue(str(e.exception))
+    def test_errors_are_localized_and_identify_duplicate(self):
+        expected={"non_numeric_amount":"Строка 2: Сумма должна быть числом", "invalid_date":"Строка 2: Некорректная дата или время", "duplicate_id":"Строка 3: Повторяющийся ID транзакции: X"}
+        for name,message in expected.items():
+            with self.subTest(name=name):
+                with self.assertRaises(ValueError) as e: load_csv(BAD[name])
+                self.assertIn(message,str(e.exception))
     def test_valid_utf8_bom_and_iso_t(self):
         row=GOOD.replace(" 12:00:00","T12:00:00")
         self.assertEqual(load_csv("\ufeff"+HEADER+row)[0]["transaction_id"],"X")
