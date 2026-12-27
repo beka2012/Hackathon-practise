@@ -58,6 +58,22 @@ g[role]:hover circle{stroke-width:5}
 i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 #steps button{display:block;width:100%;margin:6px 0;text-align:left;overflow-wrap:anywhere}
 #details{overflow-wrap:anywhere}
+#groupView p{margin:7px 0}
+#groupTable,#groupTransfers{max-height:55vh;overflow:auto}
+#groupTable th{position:sticky;top:0}
+#panel.groupMode .graphHeader{float:left;padding-bottom:0}
+#panel.groupMode .pad.graphControls{padding-top:9px}
+#panel.groupMode .graphInfo{clear:both}
+#panel .pad.graphControls,#panel .pad.graphInfo{padding-top:0}
+@media(max-width:600px){
+  #groupTable table{min-width:0}
+  #groupTable th,#groupTable td{padding:10px 4px;font-size:11px;white-space:normal}
+  #groupTable .pill{padding:3px 4px;font-size:11px}
+}
+#groupTransfers button{display:flex;align-items:center;flex-wrap:wrap;gap:6px;width:100%;text-align:left;margin-top:8px;overflow-wrap:anywhere}
+#groupTransfers .end{white-space:nowrap}
+#panel.groupMode :is(#mode,#account,#depth,#limit,#paths,#accountDetails,.legend){display:none}
+@media(max-width:600px){nav{padding-inline:10px;column-gap:10px;row-gap:0}nav button{font-size:12px;padding-block:12px 9px}}
 ul{padding-left:19px;margin:9px 0 14px}
 li{margin:4px 0}
 li::marker{color:var(--blue)}
@@ -192,22 +208,39 @@ article b{display:block;font-size:clamp(21px,2vw,32px);letter-spacing:-.8px;colo
 <div class="stats" id="stats"></div>
 <div class="grid">
 <section>
-<nav><button id="tx">Операции</button><button id="acc">Счета</button><button id="flags">На проверке</button></nav>
+<nav><button id="tx">Операции</button><button id="acc">Счета</button><button id="flags">На проверке</button><button id="groups" aria-controls="groupView">Группы</button></nav>
+<div id="groupView" hidden>
+  <div class="pad">
+    <h2>Группы связанных счетов</h2>
+    <p>В одну группу входят счета, связанные напрямую или через другие счета переводами с риском от 70 из 100. Учитываются оба направления.</p>
+    <p>Это связи для проверки. Сами по себе они не доказывают мошенничество.</p>
+    <small id="groupHint">Выберите группу, чтобы открыть граф. Риск группы — наибольший балл среди её переводов.</small>
+  </div>
+  <div class="scroll" id="groupTable">
+    <table aria-label="Группы связанных счетов">
+      <thead><tr><th>Группа</th><th>Счетов</th><th>Операций</th><th class="money">Сумма</th><th>Макс. риск</th></tr></thead>
+      <tbody id="groupRows"></tbody>
+    </table>
+  </div>
+  <div class="pad" id="noGroups" role="status">Группы не найдены. В этом файле нет переводов с риском 70 и выше.</div>
+</div>
+<div id="records">
 <div class="row pad"><input type="search" id="search" placeholder="Поиск по ID, счёту или причине" aria-label="Поиск">
 <select id="filter" aria-label="Уровень риска"><option value="">Все риски</option><option value="high">Высокий (70–100)</option><option value="mid">Средний (40–69)</option><option value="low">Низкий (0–39)</option></select>
 <button id="reset">Сбросить</button></div>
 <div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="row pad"><small id="count"></small><button class="end" id="prev" aria-label="Назад">‹</button><span id="page"></span><button id="next" aria-label="Вперёд">›</button></div>
+</div>
 </section>
 <section id="panel">
-<div class="row pad"><h2>Граф переводов</h2><button class="end" id="mode"></button></div>
-<div class="row pad" style="padding-top:0">
+<div class="row pad graphHeader"><h2 id="graphTitle">Граф переводов</h2><button class="end" id="mode"></button></div>
+<div class="row pad graphControls">
 <select id="account" aria-label="Счёт"></select>
 <select id="depth" aria-label="Глубина"><option value="1">1 шаг</option><option value="2">2 шага</option></select>
 <select id="limit" aria-label="Лимит переводов"><option value="14">До 14</option><option value="7">До 7</option><option value="all">Все</option></select>
 <select id="paths" aria-label="Маршрут"></select>
 <div class="end"><button id="minus" aria-label="Уменьшить">−</button> <button id="fit" title="Сбросить масштаб">100%</button> <button id="plus" aria-label="Увеличить">+</button></div></div>
-<div class="row pad" style="padding-top:0"><small id="info"></small><small class="end">Увеличьте граф и перетащите его</small></div>
+<div class="row pad graphInfo"><small id="info"></small><small class="end">Увеличьте граф и перетащите его</small></div>
 <div id="canvas"><svg id="graph" aria-label="Граф связей"></svg></div>
 <div id="player" hidden>
   <div class="row">
@@ -221,7 +254,8 @@ article b{display:block;font-size:clamp(21px,2vw,32px);letter-spacing:-.8px;colo
   <div id="track" role="group" aria-label="Шаги маршрута"></div>
 </div>
 <div class="row muted legend"><span><i style="background:#0a9c81"></i>Низкий</span><span><i style="background:#e59813"></i>Средний</span><span><i style="background:#e34260"></i>Высокий</span><span id="activeKey" hidden><i style="background:var(--blue)"></i>Текущий</span></div>
-<div class="pad"><div id="steps"></div><div id="details"></div><button id="review"></button></div>
+<div class="pad" id="groupTransfers" hidden></div>
+<div class="pad" id="accountDetails"><div id="steps"></div><div id="details"></div><button id="review"></button></div>
 </section></div></div>
 <footer>Используйте только вымышленные данные. Оценка помогает выбрать операции для проверки. Решение принимает аналитик. Отметки действуют до перезагрузки или смены данных.</footer>
 </main>
@@ -237,6 +271,7 @@ const color = score => palette[level(score)];
 const pair = t => [t.sender_account,t.receiver_account];
 const routeName = p => p.kind==='circle'?'Круг':'Цепочка';
 const marked = new Set();
+let groups=[],groupIndex=0;
 let report, accounts, byId, selected, route, tab, sort, direction, page;
 function node(tag,text,cls){
   const n=document.createElement(tag);
@@ -334,6 +369,94 @@ function riskChart(s){
   card.append(ring,list);
   $('stats').append(card);
 }
+// Weakly connected components of high-risk transfers. Keep the original
+// directed records for the graph and count each transaction exactly once.
+function connectedGroups(transactions){
+  const neighbors=new Map(),high=[];
+  for(const t of transactions){
+    if(level(t.risk_score)!=='high')continue;
+    high.push(t);
+    const [a,b]=pair(t);
+    if(!neighbors.has(a))neighbors.set(a,new Set());
+    if(!neighbors.has(b))neighbors.set(b,new Set());
+    neighbors.get(a).add(b);
+    neighbors.get(b).add(a);
+  }
+  const result=[],membership=new Map();
+  // Start at an endpoint so a chain follows the perimeter of the graph.
+  const endpoints=[...neighbors.keys()].filter(id=>neighbors.get(id).size===1);
+  for(const start of [...endpoints,...neighbors.keys()]){
+    if(membership.has(start))continue;
+    const group={shown:new Set([start]),links:[],total:0,peak:0};
+    result.push(group);
+    membership.set(start,group);
+    // Set iteration visits newly added members, without recursion on long chains.
+    for(const id of group.shown){
+      for(const next of neighbors.get(id)){
+        if(membership.has(next))continue;
+        membership.set(next,group);
+        group.shown.add(next);
+      }
+    }
+  }
+  for(const t of high){
+    const group=membership.get(t.sender_account);
+    group.links.push(t);
+    group.total+=t.amount;
+    group.peak=Math.max(group.peak,t.risk_score);
+  }
+  return result.sort((a,b)=>b.peak-a.peak||b.total-a.total);
+}
+
+function renderGroups(){
+  const rows=$('groupRows');
+  rows.replaceChildren();
+  $('groupHint').hidden=$('groupTable').hidden=!groups.length;
+  $('groupTransfers').replaceChildren();
+  $('groupTable').scrollTop=0;
+  $('noGroups').hidden=!!groups.length;
+  $('groups').textContent='Группы · '+fmt(groups.length);
+  groups.forEach((group,i)=>{
+    const tr=rows.insertRow();
+    const open=node('button','Группа '+(i+1));
+    open.setAttribute('aria-label','Открыть граф группы '+(i+1));
+    tr.insertCell().append(open);
+    tr.insertCell().textContent=fmt(group.shown.size);
+    tr.insertCell().textContent=fmt(group.links.length);
+    const sum=tr.insertCell();
+    sum.className='money';
+    sum.textContent=money(group.total);
+    tr.insertCell().append(node('span',group.peak+'/100','pill high'));
+    tr.onclick=()=>{
+      showGroup(i);
+      if(matchMedia('(max-width:990px)').matches)$('panel').scrollIntoView();
+    };
+  });
+}
+
+function showGroup(index){
+  groupIndex=index;
+  const group=groups[index];
+  for(const row of $('groupRows').rows){
+    const active=row.sectionRowIndex===index;
+    row.classList.toggle('selected',active);
+    row.querySelector('button').setAttribute('aria-pressed',active);
+  }
+  $('groupTransfers').scrollTop=0;
+  $('graphTitle').textContent='Граф группы '+(index+1);
+  $('info').textContent='Счетов '+fmt(group.shown.size)+' · Операций '+fmt(group.links.length)+' · '+money(group.total);
+  drawNetwork(null,group.shown,group.links);
+  const box=$('groupTransfers');
+  box.replaceChildren(node('h2','Переводы группы'));
+  box.append(node('small','Выберите узел, чтобы открыть счёт, или перевод для разбора причин риска.'));
+  for(const t of group.links){
+    const b=action(null,()=>focusAccount(t.sender_account,t));
+    b.append(node('span',t.transaction_id+' · '+pair(t).join(' → ')),
+      node('span',money(t.amount),'end'),badge(t));
+    box.append(b);
+  }
+}
+
 async function request(file){
   pause();
   if($('accountReport'))$('accountReport').disabled=true;
@@ -347,6 +470,9 @@ async function request(file){
     accounts=new Map(data.accounts.map(a=>[a.account,a]));
     byId=new Map(data.transactions.map(t=>[t.transaction_id,t]));
     marked.clear();
+    groups=connectedGroups(data.transactions);
+    groupIndex=0;
+    renderGroups();
     stats(data.summary);
     $('source').textContent=file?file.name:'●  Демо · transactions.csv';
     $('notice').textContent='';
@@ -355,8 +481,8 @@ async function request(file){
     $('paths').replaceChildren(...data.paths.map((p,i)=>new Option(routeName(p)+' '+(i+1)+' · '+p.accounts[0]+' → '+p.accounts.at(-1),i)));
     $('depth').value='1';
     selected=route=null;
-    changeTab('tx');
-    draw();
+    changeTab(tab==='groups'?'groups':'tx');
+    if(tab!=='groups')draw();
   }catch(e){$('notice').textContent='Ошибка загрузки. '+e.message}
   finally{
     $('upload').disabled=$('demo').disabled=false;
@@ -366,10 +492,32 @@ async function request(file){
   }
 }
 function changeTab(id){
+  const wasGroups=tab==='groups',groupMode=id==='groups';
   tab=id;
+  $('records').hidden=groupMode;
+  $('groupView').hidden=!groupMode;
+  $('panel').hidden=groupMode&&!groups.length;
+  $('panel').classList.toggle('groupMode',groupMode);
+  $('groupTransfers').hidden=!groupMode;
   for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.id===id);
   $('search').value=$('filter').value='';
   sort='risk_score';direction=-1;
+  if(groupMode){
+    pause();
+    selected=route=null;
+    updatePlayer([],false);
+    for(const button of $('riskList').children)button.setAttribute('aria-pressed',false);
+    if(groups.length)showGroup(groupIndex);
+    else{
+      graph.replaceChildren();
+      $('groupTransfers').replaceChildren();
+    }
+    return;
+  }
+  if(wasGroups){
+    $('graphTitle').textContent='Граф переводов';
+    draw();
+  }
   renderRows();
 }
 function renderRows(index=0){
@@ -504,6 +652,7 @@ function focusAccount(id,t=null){
   $('account').value=id;
   selected=t;route=null;
   $('limit').value='14';
+  if(tab==='groups')return changeTab(t?'tx':'acc');
   draw();renderRows(page);
 }
 function showRoute(p,t){
@@ -753,17 +902,24 @@ function draw(sameRoute=false){
     'Счета '+shown.size+' из '+count+' · Переводы '+links.length+' из '+total;
   $('info').textContent=info;
   updatePlayer(links,sameRoute);
+  drawNetwork(id,shown,links,sameRoute);
+  details(accounts.get(id));
+}
+function drawNetwork(id,shown,links,keepView=false){
   graph.replaceChildren();
-  if(!sameRoute)transform(1);
-  const positions=new Map(),others=[...shown].filter(a=>route||a!==id);
-  if(!route)positions.set(id,[0,0]);
+  if(!keepView)transform(1);
+  const centered=id!==null&&!route;
+  const positions=new Map(),others=[...shown].filter(a=>!centered||a!==id);
+  if(centered)positions.set(id,[0,0]);
+  const horizontal=id===null&&others.length===2;
   const dense=others.length>16;
   others.forEach((a,i)=>{
-    const angle=2*Math.PI*i/others.length-Math.PI/2;
+    const angle=2*Math.PI*i/others.length-(horizontal?Math.PI:Math.PI/2);
     if(dense){
       const cols=Math.ceil(Math.sqrt(others.length*1.65)),rows=Math.ceil(others.length/cols);
       positions.set(a,[(i%cols-(cols-1)/2)*500/cols,(Math.floor(i/cols)-(rows-1)/2)*290/rows+ (Math.floor(i/cols)>=(rows-1)/2?20:-20)]);
-    }else positions.set(a,[232*Math.cos(angle),137*Math.sin(angle)]);
+    }else if(id===null&&others.length===1)positions.set(a,[0,0]);
+    else positions.set(a,[232*Math.cos(angle),137*Math.sin(angle)]);
   });
   const defs=svg('defs');
   graph.append(defs);
@@ -811,7 +967,8 @@ function draw(sameRoute=false){
     g.append(svg('circle',{r:dense?5:18,fill:c,stroke:'white','stroke-width':2}));
     const label={'text-anchor':'middle','font-weight':650};
     if(!dense)g.append(svg('text',{...label,y:5,fill:'white','font-size':13},score));
-    g.append(svg('text',{...label,y:dense?12:37,fill:'#1c3452','font-size':dense?5:13,stroke:'#f8faff','stroke-width':dense?1:4,'paint-order':'stroke'},a.length>12?a.slice(0,10)+'…':a));
+    const labelY=id===null&&y<0?-28:37;
+    g.append(svg('text',{...label,y:dense?12:labelY,fill:'#1c3452','font-size':dense?5:13,stroke:'#f8faff','stroke-width':dense?1:4,'paint-order':'stroke'},a.length>12?a.slice(0,10)+'…':a));
     g.onclick=()=>focusAccount(a);
     g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusAccount(a)}};
     graph.append(g);
@@ -823,10 +980,9 @@ function draw(sameRoute=false){
     }
     routeCaption();
   }
-  details(accounts.get(id));
 }
 
-for(const id of ['tx','acc','flags'])$(id).onclick=()=>changeTab(id);
+for(const id of ['tx','acc','flags','groups'])$(id).onclick=()=>changeTab(id);
 $('search').oninput=$('filter').onchange=()=>renderRows();
 $('reset').onclick=()=>changeTab(tab);
 $('prev').onclick=()=>renderRows(page-1);
