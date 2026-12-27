@@ -51,7 +51,11 @@ async function analyze(){
     const data=await res.json();
     if(token!==epoch)return;
     if(!res.ok)throw new Error(data.error||'Ошибка анализа.');
-    report=data;render();notice('Готово. Найдены возможные пары, доказательства связи отсутствуют.');
+    report=data;
+    render();
+    notice(data.summary.pairs===0
+      ? 'Совпадений не найдено'
+      : 'Готово. Найдены возможные пары, доказательства связи отсутствуют.');
   }catch(e){if(token===epoch)notice(e.message,true)}
   finally{if(token===epoch)canAnalyze()}
 }
