@@ -190,6 +190,16 @@ article:first-child .trendPopup{left:0;transform:none}
 #details #accountReport{display:inline-flex;align-items:center;gap:7px;margin:0 0 0 auto;padding:8px 11px;color:#244fc8;background:#eff4ff;border-color:#d5e2ff}
 #details #accountReport:hover{background:#dce7ff}
 #accountReport svg{width:16px;height:16px}
+:root[data-theme=dark]{
+  --page:#0b1220;--paper:#141f32;--ink:#edf3ff;--secondary:#c1cfe6;
+  --blue:#80a7ff;--brand:#95b6ff;--wash:#1c3457;--soft:#101b2d;--dots:#263953;
+  --line:#293952;--control:#354762;--border-blue:#36578a;--muted:#a1b3cd;
+  --shadow:0 6px 22px -8px #02071477;
+}
+[data-theme=dark] .high{color:#ff94a7;background:#482537}
+[data-theme=dark] .mid,[data-theme=dark] #notice:not(:empty){color:#ffce79;background:#44331d}
+[data-theme=dark] .low{color:#60e5c5;background:#103c39}
+
 #sheet{display:none}
 @page{
   size:A4 portrait;
@@ -197,8 +207,21 @@ article:first-child .trendPopup{left:0;transform:none}
   @bottom-left{content:"TRACE Lite    /    Черновик для аналитика";font:9pt "Segoe UI",sans-serif;color:#516482}
   @bottom-right{content:counter(page) " / " counter(pages);font:9pt "Segoe UI",sans-serif;color:#516482}
 }
+@page darkReport{
+  background:#0b1220;print-color-adjust:exact;-webkit-print-color-adjust:exact;
+  @bottom-left{color:#a1b3cd}
+  @bottom-right{color:#a1b3cd}
+}
 @media print{
   body:has(#sheet){background:white}
+  :root[data-theme=dark]:has(#sheet){
+    page:darkReport;background:var(--page);print-color-adjust:exact;-webkit-print-color-adjust:exact;
+  }
+  [data-theme=dark] body:has(#sheet){background:var(--page);color:var(--ink)}
+  [data-theme=dark] #sheet :is(.mast,.note,.reasonIds,th){color:var(--secondary)}
+  [data-theme=dark] #sheet :is(.totals div,figure,th){background:var(--paper);border-color:var(--control)}
+  [data-theme=dark] #sheet td{border-color:var(--line)}
+  [data-theme=dark] #sheet .tableTitle{background:var(--page);color:var(--ink)}
   body:has(#sheet)>:not(#sheet){display:none}
   #sheet{display:block;font-size:10pt;line-height:1.35;overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   #sheet .mast{border-bottom:2px solid var(--blue);padding-bottom:7px;font-weight:600;color:#415475}
@@ -232,12 +255,7 @@ article:first-child .trendPopup{left:0;transform:none}
     --brand:#295ae0;--wash:#edf3ff;--soft:#f6f9fe;--dots:#d6e1f1;--border-blue:#ccdafa;
     --shadow:0 2px 4px #102c5405,0 7px 22px -10px #18396b20;
   }
-  :root[data-theme=dark]{
-    color-scheme:dark;--page:#0b1220;--paper:#141f32;--ink:#edf3ff;--secondary:#c1cfe6;
-    --blue:#80a7ff;--brand:#95b6ff;--wash:#1c3457;--soft:#101b2d;--dots:#263953;
-    --line:#293952;--control:#354762;--border-blue:#36578a;--muted:#a1b3cd;
-    --shadow:0 6px 22px -8px #02071477;
-  }
+  :root[data-theme=dark]{color-scheme:dark}
   body{background:var(--page);color:var(--ink);font-family:var(--font)}
   h1,h2{letter-spacing:-.025em;line-height:1.25}
   .logo{letter-spacing:.045em}
@@ -301,9 +319,6 @@ article:first-child .trendPopup{left:0;transform:none}
   [data-theme=dark] article{--accent:#80a7ff}
   [data-theme=dark] article:nth-child(2){--accent:#b296ff}
   [data-theme=dark] article:nth-child(3){--accent:#38d8bb}
-  [data-theme=dark] .high{color:#ff94a7;background:#482537}
-  [data-theme=dark] .mid,[data-theme=dark] #notice:not(:empty){color:#ffce79;background:#44331d}
-  [data-theme=dark] .low{color:#60e5c5;background:#103c39}
   [data-theme=dark] #track button:not(.past,[aria-current],:hover)::before{background:var(--control)}
   [data-theme=dark] #track .past::before{background:#466db7}
   .graphHeader svg{width:21px;color:var(--blue)}
@@ -974,7 +989,7 @@ function printGraph(sheet,id,incoming,outgoing){
     const h=Math.max(2,sides[0].length,sides[1].length)*34+4,cy=h/2;
     const figure=node('figure');
     const chart=svg('svg',{viewBox:'0 0 680 '+h,'aria-label':'Граф счёта '+id});
-    const label=(x,y,text,width,fill='#172742')=>{
+    const label=(x,y,text,width,fill='var(--ink,#172742)')=>{
       const attrs={x,y,fill,'font-size':13,'font-weight':600,'text-anchor':'middle'};
       if(text.length*8>width)Object.assign(attrs,{textLength:width,lengthAdjust:'spacingAndGlyphs'});
       return svg('text',attrs,text);
@@ -987,7 +1002,7 @@ function printGraph(sheet,id,incoming,outgoing){
         chart.append(
           svg('path',{d:'M'+a+' '+start+' C'+(a+24)+' '+start+' '+(b-24)+' '+end+' '+(b-6)+' '+end,stroke:c,fill:'none','stroke-width':1.7}),
           svg('path',{d:'M'+(b-8)+' '+(end-4)+' l8 4 -8 4Z',fill:c}),
-          svg('rect',{x,y:y-14,width:218,height:28,rx:6,fill:'#f6f8fc',stroke:'#dce4ef'}),
+          svg('rect',{x,y:y-14,width:218,height:28,rx:6,fill:'var(--wash,#f6f8fc)',stroke:'var(--border-blue,#dce4ef)'}),
           label(x+49,y+4,link.id,88),label(x+143,y+4,money(link.total),92),
           svg('circle',{cx:x+200,cy:y,r:5,fill:c})
         );
