@@ -4,7 +4,7 @@
 
 ## Материалы для жюри
 
-- [Демонстрационное видео TRACE Lite V3 (2:47)](https://youtu.be/JdY-59Cc4HU?si=dXRdcpDG7dXgpjMS)
+- [Демонстрационное видео TRACE Lite (2:54)](https://youtu.be/JdY-59Cc4HU?si=dXRdcpDG7dXgpjMS)
 - [PDF с описанием решения (5 страниц)](docs/TRACE_Lite.pdf)
 - [Результаты для 1000 транзакций](results.csv)
 
@@ -94,4 +94,4 @@ python verify.py
 
 Условия и синтетический набор: [официальный кейс TRACE Lite](https://quathack.onrender.com/cabinet/cases/case2). Готовый сторонний проект не использовался; код написан с помощью AI, который команда должна прочитать, проверить и объяснить. Стандартная библиотека Python, нативный SVG/JavaScript, без платных API и моделей. Для пересборки пятистраничного отчёта проекта из `docs/REPORT.md` нужен ReportLab и команда `python docs/build_report.py`. Справку по счёту формирует браузер без ReportLab. Источники: https://docs.python.org/3/library/ и https://www.reportlab.com/docs/reportlab-userguide.pdf.
 
-Роли: Бекболат — капитан, аналитика и материалы сдачи; Мансур — интерфейс и удобство расследования; Батыр — QA, баг-лист и документация. В ролике используется синтетическая озвучка Silero CIS Base и шаблон Crazy Mei из Explainer Video (MIT); материалы демонстрируют только синтетические транзакции.
+Роли: Бекболат — капитан, аналитика и материалы сдачи; Мансур — интерфейс и удобство расследования; Батыр — QA, баг-лист и документация. В ролике используется синтетическая озвучка Silero (см. лицензию модели [CIS Base](https://github.com/snakers4/silero-models/blob/master/LICENSE_CIS)); материалы демонстрируют только синтетические транзакции.
