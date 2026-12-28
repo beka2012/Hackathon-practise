@@ -386,6 +386,152 @@ article:first-child .trendPopup{left:0;transform:none}
   .metric{font-size:12px}
   .title button{font-size:11px}
 }
+/* Transfer evidence and graph workspace */
+@media screen{
+  .graphHeader{gap:8px}
+  .graphActions,.zoomTools{display:flex;align-items:center;gap:5px}
+  #panel .graphActions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;min-height:35px}
+  #panel .graphActions svg,.zoomTools svg{width:17px;height:17px;color:inherit;display:block}
+  #panel .graphActions #present{padding-inline:11px}
+  #expand span,#panel #expand svg+svg,#panel.groupMode #present,#panel.groupMode .graphActions #mode{display:none}
+  #expand{aspect-ratio:1}
+  #panel .zoomTools button{height:34px;display:grid;place-items:center}
+  #graph g[role]{cursor:grab}
+  #graph g[role]:active{cursor:grabbing}
+  #graph g[role]:focus-visible{outline-offset:2px}
+  .scoreCard{margin:13px 0 10px;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:13px}
+  .scoreSource{color:var(--muted);margin-bottom:10px}
+  #details .scoreSource button{margin:0;padding:3px 6px}
+  .scoreHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .scoreHead strong{font-size:14px}
+  .scoreHead .pill{font-size:13px}
+  .factor{display:grid;grid-template-columns:minmax(120px,1.25fr) 1fr 36px;gap:10px;align-items:center;margin-top:8px;color:var(--secondary);font-weight:500}
+  .factor b{text-align:right;color:var(--ink);font-size:14px}
+  .bar{height:7px;border-radius:8px;background:var(--line);overflow:hidden}
+  .bar div{height:100%;border-radius:inherit;background:var(--blue)}
+  .capNote{display:block;margin-top:10px;font-size:12px;color:var(--secondary)}
+  .evidence{padding:9px 0 0 17px;margin:12px 0 0;border-top:1px solid var(--line);color:var(--secondary);font-size:13px}
+  .evidence li{margin:4px 0}
+  #details>.row{margin-bottom:8px}
+  body:has(#stage[open]){overflow:hidden}
+  #stage{margin:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;border:none;background:var(--page);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+  #stage::backdrop{background:var(--page)}
+  #stage #panel{
+    border:0;box-shadow:none;border-radius:0;min-height:560px;height:100%;display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(340px,29vw,450px);
+    grid-template-rows:auto auto auto minmax(220px,1fr) auto auto;
+  }
+  #stage .graphHeader{grid-column:1/-1;grid-row:1;float:none;border-bottom:1px solid var(--line);padding:14px 22px;gap:12px}
+  #stage .graphHeader>svg{width:25px}
+  #stage .graphHeader h2{font-size:21px}
+  #stage .graphActions{gap:10px}
+  #stage #expand svg:first-child,#stage #panel.presenting :is(#present,#mode,#roleKey,#accountDetails){display:none}
+  #stage #expand svg+svg{display:block}
+  #stage #expand span{display:inline}
+  #stage #panel #theme svg{width:17px;height:17px}
+  #stage #panel #theme[aria-pressed=false] svg+svg,#stage #panel #theme[aria-pressed=true] svg:first-child{display:none}
+  #stage #panel.presenting #theme{background:#ffffff10;color:white;border-color:#ffffff40}
+  #stage #panel.presenting #theme:hover{background:#ffffff25}
+  #stage #expand{aspect-ratio:auto;padding-inline:14px}
+  #stage #panel .graphControls{grid-area:2/1;padding:14px 22px 10px}
+  #stage .graphInfo{grid-area:3/1;padding:0 22px 12px}
+  #stage .graphInfo small{font-size:13px}
+  #stage #paths{max-width:380px}
+  #transferRef{color:var(--brand);overflow-wrap:anywhere;flex:1;min-width:90px}
+  #stage .graphFrame{grid-area:4/1;min-height:0;min-width:0}
+  #stage #canvas{height:100%;width:100%;overflow:hidden}
+  #stage #panel .graphFrame #graph{width:100%;height:100%;min-width:0;max-height:none}
+  #stage #inspector{grid-area:2/2/-1/3;overflow:auto;border-left:1px solid var(--line);min-width:0}
+  #stage #player{grid-area:5/1;padding:15px 22px 11px}
+  #stage .legend{grid-area:6/1;border-bottom:0;padding:12px}
+  #stage #stepLabel,#stage #stepPair{font-size:15px}
+  #stage .controls button{width:40px;height:40px}
+  #stage .controls svg{width:19px;height:19px}
+  #stage #groupTransfers{max-height:none}
+  #stage #accountDetails{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  #stage #panel.groupMode #accountDetails{display:none}
+  #stage #steps{order:1}
+  #stage #details{margin:0}
+  #stage #details #accountReport{margin:4px 0;padding:7px 9px;white-space:normal}
+  #stage #details .row{gap:7px}
+  #stage #panel.presenting .graphHeader{background:#101f39;color:#f5f8ff;border-color:#243758}
+  #stage #panel.presenting .graphHeader>svg{color:#89acff}
+  #stage #panel.presenting #expand{background:#ffffff10;border-color:#ffffff40;color:#fff}
+  #stage #panel.presenting #expand:hover{background:#ffffff25}
+  #story{padding:clamp(16px,1.6vw,28px);overflow-wrap:anywhere}
+  .storyKicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:9px}
+  .transferId{color:var(--secondary);font-weight:600;font-size:15px}
+  .storyAmount{font-size:clamp(28px,2.6vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1.2;margin:14px 0 4px}
+  .storyTime{color:var(--muted);font-size:14px}
+  .storyFlow{display:grid;gap:17px;margin:22px 0;position:relative}
+  .storyFlow::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;border-left:2px dotted var(--blue)}
+  .storyAccount{display:flex;gap:6px;justify-content:space-between;align-items:center;position:relative;padding-left:23px}
+  .storyAccount b{font-size:15px}
+  .storyAccount span{font-size:13px;color:var(--secondary);flex:none}
+  .storyAccount::before{content:"";position:absolute;left:0;width:8px;height:8px;background:var(--paper);border:2px solid var(--blue);border-radius:50%}
+  .storyAccount:last-child::before{background:var(--blue)}
+  #story .scoreCard{padding:16px;margin-bottom:14px}
+  #story .scoreHead strong{font-size:16px}
+  #story .evidence{font-size:14px;line-height:1.5}
+  #story .evidence li+li{margin-top:8px}
+  .storyNote{display:block;line-height:1.5}
+}
+@media screen and (min-width:991px) and (max-width:1190px){
+  main #panel .graphHeader{padding-inline:12px;gap:6px}
+  main #panel .graphHeader>svg{display:none}
+  main #panel .graphHeader h2{font-size:16px}
+  main #panel .graphActions button{padding-inline:6px}
+  main #panel .graphActions #present svg{display:none}
+}
+@media screen and (max-height:780px){
+  #stage .graphHeader{padding-block:9px}
+  #stage #panel .graphControls{padding-block:9px}
+  #stage #player{padding-block:8px}
+  #story{padding:15px 18px}
+  .storyAmount{margin-top:8px}
+  .storyFlow{margin:15px 0;gap:12px}
+}
+@media screen and (max-width:880px){
+  #stage #panel{height:auto;min-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto clamp(230px,46dvh,500px) auto auto 1fr}
+  #stage #inspector{grid-area:7/1;border:0;border-top:1px solid var(--line);overflow:visible}
+  #stage .graphHeader,#stage .graphControls,#stage .graphInfo,#stage #player{padding-inline:13px}
+  #stage #panel .graphInfo{padding-bottom:8px}
+  #stage .graphHeader h2{font-size:17px}
+  #stage #panel .graphControls{padding-inline:13px}
+  #stage .graphHeader>svg{display:none}
+  #stage #panel .graphActions{gap:5px}
+  #stage #panel .graphActions button{padding:7px}
+  #stage #panel #paths{max-width:none}
+  #stage #graphHint{display:none}
+  #stage #stepLabel,#stage #stepPair{font-size:13px}
+  #stage #stepPair{width:auto}
+  #stage .controls button{width:34px;height:34px}
+}
+@media screen and (max-width:550px){
+  #panel .graphHeader>svg,#stage #panel:not(.presenting) #expand span{display:none}
+  #panel .graphActions{margin-left:0;width:100%}
+  #panel .graphActions #present{margin-left:auto}
+  #panel .graphHeader h2{font-size:16px}
+  #panel.groupMode .graphActions,#panel.presenting .graphActions{width:auto;margin-left:auto}
+  #stage #panel .graphHeader{gap:7px;padding-block:9px}
+  #stage #stepPair{order:3;width:100%}
+  #stage #panel .graphControls{gap:4px;padding-inline:12px}
+  #stage #panel{grid-template-rows:auto auto auto clamp(212px,65vw,340px) auto auto 1fr}
+  #stage #player{padding-block:9px}
+  #stage .legend{padding:9px 5px;font-size:11px}
+  #panel .scoreCard{padding:12px}
+  .factor{gap:6px;font-size:12px;grid-template-columns:minmax(110px,1.4fr) 1fr 30px}
+}
+@media screen and (max-width:370px){
+  #panel .graphActions #present svg,#stage #panel #expand span{display:none}
+  #stage #panel:not(.presenting) #present svg{display:none}
+  #panel .graphActions button,#panel .graphActions #present{padding-inline:6px;font-size:11px}
+}
+@media screen{
+  .routeResult{padding:11px 13px;margin:12px 0;background:var(--wash);color:var(--brand);border-radius:10px}
+  .routeResult div{font-weight:600;margin-top:2px;color:var(--ink)}
+}
+
 </style>
 <body>
 <div class="top"><header>
@@ -441,14 +587,19 @@ article:first-child .trendPopup{left:0;transform:none}
 <div class="row pad"><small id="count"></small><button class="end" id="prev" aria-label="Назад">‹</button><span id="page"></span><button id="next" aria-label="Вперёд">›</button></div>
 </div>
 </section>
-<section id="panel">
-<div class="row pad graphHeader"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M7 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0m15 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M6 15.5l4-8m3 0 5 8M7 18h10"/></svg><h2 id="graphTitle">Граф переводов</h2><button class="end" id="mode"></button></div>
+<section id="panel" aria-labelledby="graphTitle">
+<div class="row pad graphHeader"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M7 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0m15 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M6 15.5l4-8m3 0 5 8M7 18h10"/></svg><h2 id="graphTitle">Граф переводов</h2><div class="end graphActions">
+  <button id="mode"></button>
+  <button id="present" class="primary" title="Показать маршрут с первого шага" aria-label="Показать схему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10H3V6a2 2 0 0 1 2-2Zm7 12v4m-4 0h8m-10-4h20M10 7l5 3-5 3Z"/></svg><span>Показать схему</span></button>
+  <button id="expand" aria-label="Развернуть граф" title="Развернуть граф"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg><span>Свернуть</span></button>
+</div></div>
 <div class="row pad graphControls">
 <select id="account" aria-label="Счёт"></select>
 <select id="depth" aria-label="Глубина"><option value="1">1 шаг</option><option value="2">2 шага</option></select>
 <select id="limit" aria-label="Лимит переводов"><option value="14">До 14</option><option value="7">До 7</option><option value="all">Все</option></select>
 <select id="paths" aria-label="Маршрут"></select>
-<div class="end"><button id="minus" aria-label="Уменьшить">−</button> <button id="fit" title="Сбросить масштаб">100%</button> <button id="plus" aria-label="Увеличить">+</button></div></div>
+<strong id="transferRef" hidden></strong>
+<div class="end zoomTools"><button id="resetNodes" title="Вернуть узлы на исходные места" aria-label="Сбросить расположение узлов" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v6h6M4 9a8 8 0 1 1 1 8"/></svg></button><button id="minus" aria-label="Уменьшить">−</button> <button id="fit" title="Сбросить масштаб">100%</button> <button id="plus" aria-label="Увеличить">+</button></div></div>
 <div class="row pad graphInfo"><small id="info"></small><small class="end" id="graphHint"></small></div>
 <div class="graphFrame">
   <div id="canvas"><svg id="graph" aria-label="Граф связей"></svg></div>
@@ -466,6 +617,8 @@ article:first-child .trendPopup{left:0;transform:none}
   <div id="track" role="group" aria-label="Шаги маршрута"></div>
 </div>
 <div class="row muted legend"><span><i style="background:#0a9c81"></i>Низкий</span><span><i style="background:#e59813"></i>Средний</span><span><i style="background:#e34260"></i>Высокий</span><span id="activeKey" hidden><i style="background:var(--blue)"></i>Текущий</span></div>
+<div id="inspector">
+<div id="story" hidden></div>
 <details id="roleKey">
   <summary>Роли счетов на графе</summary>
   <small id="roleHelp"></small>
@@ -473,9 +626,11 @@ article:first-child .trendPopup{left:0;transform:none}
 </details>
 <div class="pad" id="groupTransfers" hidden></div>
 <div class="pad" id="accountDetails"><div id="steps"></div><div id="details"></div><button id="review"></button></div>
+</div>
 </section></div></div>
 <footer>Используйте только вымышленные данные. Оценка помогает выбрать операции для проверки. Решение принимает аналитик. Отметки действуют до перезагрузки или смены данных.</footer>
 </main>
+<dialog id="stage" aria-labelledby="graphTitle"></dialog>
 <script>
 'use strict';
 
@@ -782,6 +937,7 @@ async function request(file){
     const res=await fetch(file?'/api/analyze':'/api/demo',file?{method:'POST',body:file,headers:{'Content-Type':'text/csv'}}:{});
     const data=await res.json();
     if(!res.ok)throw Error(data.error);
+    if(stage.open)closeStage();
     report=data;
     accounts=new Map(data.accounts.map(a=>[a.account,a]));
     byId=new Map(data.transactions.map(t=>[t.transaction_id,t]));
@@ -889,6 +1045,108 @@ function renderRows(index=0){
   $('prev').disabled=!page;
   $('next').disabled=page===pages-1;
 }
+const panel=$('panel'),stage=$('stage');
+const panelHome=panel.parentElement,themeHome=$('theme').parentElement;
+let presentation=null, ownsFullscreen=false;
+function relatedRoute(){
+  if(route)return route;
+  if(!selected)return report.paths.find(p=>p.accounts.includes($('account').value));
+  const id=selected.transaction_id;
+  // A single step is only a playback view. Keep the list of detected paths intact.
+  return report.paths.find(p=>p.transactions.includes(id))||
+    {kind:'direct',transactions:[id],accounts:pair(selected)};
+}
+function openStage(){
+  if(stage.open)return;
+  clearInspection();
+  closeTrend();
+  stage.append(panel);
+  $('expand').before($('theme'));
+  stage.showModal();
+  $('expand').title='Выйти из полноэкранного режима (Esc)';
+  $('expand').setAttribute('aria-label',$('expand').title);
+  $('expand').focus({preventScroll:true});
+  // The modal fills the browser window even when native fullscreen is unavailable.
+  if(document.fullscreenEnabled&&!document.fullscreenElement){
+    document.documentElement.requestFullscreen().then(()=>{
+      ownsFullscreen=true;
+      if(!stage.open)leaveFullscreen();
+    }).catch(()=>{});
+  }
+}
+function leaveFullscreen(){
+  if(ownsFullscreen&&document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{});
+  ownsFullscreen=false;
+}
+function closeStage(){
+  if(!stage.open)return;
+  const wasPresenting=!!presentation;
+  pause();
+  clearInspection();
+  stage.close();
+  panelHome.append(panel);
+  themeHome.append($('theme'));
+  drag=null;
+  leaveFullscreen();
+  if(wasPresenting)finishPresentation(true);
+  $('expand').title='Развернуть граф';
+  $('expand').setAttribute('aria-label',$('expand').title);
+  $(wasPresenting?'present':'expand').focus({preventScroll:true});
+}
+function finishPresentation(restore){
+  const saved=presentation;
+  presentation=null;
+  panel.classList.remove('presenting');
+  $('story').hidden=true;
+  $('story').replaceChildren();
+  $('graphTitle').textContent='Граф переводов';
+  $('expand').querySelector('span').textContent='Свернуть';
+  if(!restore)return;
+  route=saved.route;
+  selected=saved.selected;
+  $('account').value=saved.account;
+  $('paths').value=saved.path;
+  draw();
+  if(saved.moved.size){
+    moved=saved.moved;
+    draw(true);
+  }
+  panX=saved.panX;
+  panY=saved.panY;
+  transform(saved.zoom);
+  renderRows(page);
+}
+$('present').onclick=()=>{
+  const path=relatedRoute();
+  if(!path||presentation)return;
+  presentation={route,selected,account:$('account').value,path:$('paths').value,zoom,panX,panY,moved:new Map(moved)};
+  openStage();
+  panel.classList.add('presenting');
+  $('story').hidden=false;
+  $('expand').querySelector('span').textContent='Завершить';
+  stage.scrollTop=0;
+  $('inspector').scrollTop=0;
+  showRoute(path,selected);
+  startPlayback(stepIndex());
+  $('play').focus({preventScroll:true});
+};
+$('expand').onclick=()=>stage.open?closeStage():openStage();
+stage.oncancel=e=>{e.preventDefault();closeStage()};
+document.addEventListener('fullscreenchange',()=>{
+  if(ownsFullscreen&&!document.fullscreenElement)closeStage();
+});
+stage.onkeydown=e=>{
+  if(e.key==='Escape'){
+    e.preventDefault();
+    closeStage();
+    return;
+  }
+  if(!route||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('select,input,textarea'))return;
+  const control={ArrowLeft:'back',ArrowRight:'forward'}[e.key];
+  if(control){e.preventDefault();$(control).click()}
+};
+
+
 let playback=null;
 function stepIndex(){
   return route.transactions.indexOf(selected.transaction_id);
@@ -896,6 +1154,10 @@ function stepIndex(){
 function playbackButton(){
   const label=playback?'Пауза':$('forward').disabled?'Повторить':'Воспроизвести';
   $('play').title=label;
+  if(presentation){
+    $('graphTitle').textContent=route?.kind==='direct'?'Показ перевода':
+      playback?'Показ маршрута':$('forward').disabled?'Конец маршрута':'Показ на паузе';
+  }
   $('play').setAttribute('aria-label',label);
   $('play').querySelector('path').setAttribute('d',playback?'M3 2h4v12H3zM9 2h4v12H9z':'M4 1L15 8L4 15Z');
 }
@@ -918,12 +1180,16 @@ $('back').onclick=()=>jump(stepIndex()-1);
 $('forward').onclick=()=>jump(stepIndex()+1);
 $('play').onclick=()=>{
   if(playback)return pause();
+  // Only an explicit replay should rewind a selection on the last step.
+  startPlayback($('forward').disabled?0:stepIndex());
+};
+function startPlayback(index){
   playback=setInterval(()=>{
     if($('forward').disabled)pause();
     else jump(stepIndex()+1,true);
-  },2400);
-  jump($('forward').disabled?0:stepIndex(),true);
-};
+  },presentation?5200:2400);
+  jump(index,true);
+}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 function updatePlayer(links,sameRoute){
@@ -943,7 +1209,10 @@ function updatePlayer(links,sameRoute){
   }
   if(!route)return;
   const index=stepIndex();
-  $('stepLabel').textContent='Шаг '+(index+1)+' из '+links.length;
+  const direct=route.kind==='direct';
+  for(const key of ['back','forward','track'])$(key).hidden=direct;
+  if(presentation)renderStory();
+  $('stepLabel').textContent=direct?'Перевод':'Шаг '+(index+1)+' из '+links.length;
   $('stepPair').textContent=pair(selected).join(' → ');
   $('stepValue').textContent=money(selected.amount)+' · '+selected.timestamp.slice(11,19);
   $('back').disabled=index===0;
@@ -959,12 +1228,14 @@ function updatePlayer(links,sameRoute){
 }
 function routeCaption(){
   const caption=svg('g',{id:'current','text-anchor':'middle'});
+  if(route.kind==='direct')caption.setAttribute('transform','translate(0 -55)');
   const amount=money(selected.amount);
   caption.append(svg('text',{y:-6,'font-weight':700,'font-size':Math.min(25,260/amount.length),fill:'#244fc8'},amount),
     svg('text',{y:18,'font-size':15,'font-weight':600,fill:'#475b79'},selected.timestamp.slice(11,19)));
   graph.append(caption);
 }
 function focusAccount(id,t=null){
+  if(presentation)finishPresentation(false);
   pause();
   $('account').value=id;
   selected=t;route=null;
@@ -975,7 +1246,7 @@ function focusAccount(id,t=null){
 function showRoute(p,t){
   pause();
   route=p;
-  $('paths').value=report.paths.indexOf(p);
+  if(p.kind!=='direct')$('paths').value=report.paths.indexOf(p);
   selected=t||byId.get(p.transactions[0]);
   $('account').value=selected.sender_account;
   draw();renderRows(page);
@@ -1117,6 +1388,66 @@ function printAccount(account){
   try{window.print()}catch(error){cleanup();throw error}
 }
 
+// Components and final scores come from the analysis API. The displayed sum may be capped.
+const signalNames={
+  circular_flow:'Круговой перевод',long_chain:'Цепочка переводов',transit:'Быстрый транзит',
+  unusual_amount:'Необычная сумма',night:'Ночное время',new_account:'Новый счёт',
+  repeated_threshold:'Повторы у порога',burst:'Серия переводов',fan_in:'Сбор с разных счетов'
+};
+function riskBreakdown(t,withReasons=true){
+  const box=node('div',null,'scoreCard');
+  const head=node('div',null,'scoreHead');
+  head.append(node('strong','Риск операции'),node('b',t.risk_score+' / 100','pill '+level(t.risk_score)));
+  box.append(head);
+  const parts=Object.entries(t.score_components||{});
+  let total=0;
+  for(const [key,points] of parts){
+    total+=points;
+    const item=node('div',null,'factor'),track=node('div',null,'bar'),fill=node('div');
+    fill.style.width=Math.min(100,points)+'%';
+    track.append(fill);
+    item.append(node('span',signalNames[key]||key),track,node('b','+'+fmt(points)));
+    box.append(item);
+  }
+  if(total>t.risk_score){
+    box.append(node('small','Сумма баллов '+fmt(total)+'. Итог ограничен до '+t.risk_score+'.','capNote'));
+  }
+  if(withReasons||!parts.length){
+    const list=node('ul',null,'evidence');
+    for(const reason of t.reasons)list.append(node('li',reason));
+    box.append(list);
+  }
+  return box;
+}
+
+function renderStory(){
+  const box=$('story'),t=selected,i=stepIndex();
+  const header=node('div',null,'row');
+  header.append(node('span',t.transaction_id,'transferId'),node('span',t.risk_level+' риск','pill '+level(t.risk_score)));
+  const flow=node('div',null,'storyFlow');
+  const roles=graphRoles(null,null,route);
+  for(const [j,id] of pair(t).entries()){
+    const point=node('div',null,'storyAccount');
+    point.append(node('b',id),node('span',roles.get(id)));
+    flow.append(point);
+  }
+  const direct=route.kind==='direct';
+  const title=node('div',direct?'Выбранный перевод':'Перевод '+(i+1)+' из '+route.transactions.length,'storyKicker');
+  const score=riskBreakdown(t);
+  box.replaceChildren(title,header,node('div',money(t.amount),'storyAmount'),
+    node('div',t.timestamp,'storyTime'),flow,score,
+    node('small','Риск помогает выбрать операции для проверки. Он не доказывает нарушение.','storyNote'));
+  if(direct){
+    flow.before(node('small',t.channel+' · '+t.city));
+  }else if(i===route.transactions.length-1){
+    const summary=route.kind==='circle'?'Возврат на '+t.receiver_account:'Получатель '+t.receiver_account;
+    const result=node('div',null,'routeResult');
+    result.append(node('strong',summary),node('div',money(route.start_amount)+' → '+money(route.end_amount)));
+    score.after(result);
+  }
+  box.parentElement.scrollTop=0;
+}
+
 function details(account){
   const box=$('details'),id=account.account;
   box.replaceChildren();
@@ -1133,15 +1464,22 @@ function details(account){
   box.append(title);
   if(selected){
     box.append(node('div',pair(selected).join(' → ')+' · '+money(selected.amount)),node('small',selected.timestamp+' · '+selected.channel+' · '+selected.city));
-    const list=node('ul');
-    for(const reason of selected.reasons)list.append(node('li',reason));
-    box.append(list,action('К счёту '+id,()=>focusAccount(id)));
+    box.append(riskBreakdown(selected),action('К счёту '+id,()=>focusAccount(id)));
     if(!route)for(const p of report.paths.filter(p=>p.transactions.includes(selected.transaction_id))){
       box.append(action('Открыть маршрут · '+routeName(p),()=>showRoute(p,selected)));
     }
   }else{
     // The API groups identical account reasons. Link each to matching transfers on this account.
     const related=report.transactions.filter(t=>pair(t).includes(id));
+    const peak=related.find(t=>t.risk_score===account.risk_score);
+    if(peak){
+      const explanation=riskBreakdown(peak,false);
+      const link=action(peak.transaction_id,()=>focusAccount(id,peak));
+      const source=node('div','Максимум по счёту даёт операция ','scoreSource');
+      source.append(link);
+      explanation.prepend(source);
+      box.append(explanation);
+    }
     for(const reason of account.reasons){
       const matches=reasonTransfers(related,reason);
       const group=node('details');
@@ -1172,29 +1510,81 @@ function transform(scale=zoom){
   panY=Math.max(-185*(zoom-1),Math.min(185*(zoom-1),panY));
   graph.setAttribute('viewBox',[-(300+panX)/zoom,-(185+panY)/zoom,600/zoom,370/zoom].join(' '));
   $('stepValue').hidden=zoom===1;
-  $('graphHint').textContent=zoom>1?'Перетащите граф для просмотра':matchMedia('(hover: hover)').matches?'Наведите на счёт или стрелку':'Нажмите на счёт или стрелку';
+  $('graphHint').textContent=zoom>1?'Тяните фон для перемещения':
+    matchMedia('(hover: hover)').matches?'Тяните узлы · Масштаб колёсиком':'Перетащите узел или нажмите на него';
   $('fit').textContent=Math.round(zoom*100)+'%';
   $('minus').disabled=zoom<=1;
   $('plus').disabled=zoom>=12;
 }
+let moved=new Map(),moveVertex=null;
+function edgePath(from,to,radius,offset,dense){
+  const [x,y]=from,[u,v]=to;
+  if(from===to)return 'M'+(x-radius)+' '+y+'c-40 -55 '+(radius*2+40)+' -55 '+radius*2+' 0';
+  const len=Math.hypot(u-x,v-y)||1,dx=(u-x)/len,dy=(v-y)/len;
+  const bend=dense?0:Math.min(24,len*(offset ? .09 : .045));
+  return 'M'+(x+dx*radius-dy*offset)+' '+(y+dy*radius+dx*offset)+
+    ' Q'+((x+u)/2-dy*bend)+' '+((y+v)/2+dx*bend)+' '+(u-dx*radius-dy*offset)+' '+(v-dy*radius+dx*offset);
+}
+function localPoint(e){
+  return new DOMPoint(e.clientX,e.clientY).matrixTransform(graph.getScreenCTM().inverse());
+}
+graph.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey||drag||!e.deltaY)return;
+  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?graph.clientHeight:1);
+  const scale=Math.max(1,Math.min(12,zoom*Math.exp(-Math.max(-300,Math.min(300,delta))*.002)));
+  if(scale===zoom&&!stage.open)return;
+  e.preventDefault();
+  const point=localPoint(e);
+  panX+=point.x*(zoom-scale);
+  panY+=point.y*(zoom-scale);
+  transform(scale);
+},{passive:false});
 graph.onpointerdown=e=>{
-  if(zoom===1||e.button!==0)return;
-  drag={x:e.clientX,y:e.clientY,px:panX,py:panY};
+  if(e.button!==0||!e.isPrimary)return;
+  const vertex=e.target.closest('g[role]');
+  if(!vertex&&zoom===1)return;
+  drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,px:panX,py:panY,vertex};
+  if(vertex){
+    const {e:x,f:y}=vertex.transform.baseVal.getItem(0).matrix;
+    drag.origin={x,y};
+    drag.start=localPoint(e);
+    drag.box=vertex.getBBox();
+  }
 };
 graph.onpointermove=e=>{
-  if(!drag||!e.buttons)return;
+  if(!drag||drag.pointer!==e.pointerId||!e.buttons)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(Math.hypot(dx,dy)<4)return;
-  graph.setPointerCapture(e.pointerId);
-  const units=Math.max(600/graph.clientWidth,370/graph.clientHeight);
-  panX=drag.px+dx*units;
-  panY=drag.py+dy*units;
-  transform();
+  if(!drag.moving){
+    if(Math.hypot(dx,dy)<5)return;
+    drag.moving=true;
+    graph.setPointerCapture(e.pointerId);
+    clearInspection();
+    if(playback)pause();
+  }
+  if(drag.vertex){
+    const {box,start,origin,vertex}=drag,point=localPoint(e);
+    const x=Math.max(-297-box.x,Math.min(297-box.x-box.width,origin.x+point.x-start.x));
+    const y=Math.max(-182-box.y,Math.min(182-box.y-box.height,origin.y+point.y-start.y));
+    moveVertex(vertex,[x,y]);
+    $('resetNodes').hidden=false;
+  }else{
+    const units=Math.max(600/graph.clientWidth,370/graph.clientHeight);
+    panX=drag.px+dx*units;
+    panY=drag.py+dy*units;
+    transform();
+  }
 };
-graph.onpointerup=graph.onpointercancel=()=>drag=null;
+graph.onpointerup=graph.onpointercancel=graph.onlostpointercapture=e=>{
+  if(drag?.pointer===e.pointerId)drag=null;
+};
 $('minus').onclick=()=>transform(zoom/1.5);
 $('plus').onclick=()=>transform(zoom*1.5);
 $('fit').onclick=()=>transform(1);
+$('resetNodes').onclick=()=>{
+  moved.clear();
+  if(tab==='groups')showGroup(groupIndex);
+  else draw(true);
+};
 
 function neighborhood(id){
   let nodes=new Set([id]);
@@ -1221,17 +1611,26 @@ function neighborhood(id){
 function draw(sameRoute=false){
   const id=$('account').value;
   $('mode').disabled=!report.paths.length;
+  const available=relatedRoute();
+  $('present').disabled=!available;
+  $('present').title=!available?'Выберите перевод в таблице, чтобы показать его схему':
+    available.kind==='direct'?'Показать перевод '+selected.transaction_id:
+    selected?'Показать маршрут с перевода '+selected.transaction_id:'Показать маршрут с первого шага';
   $('mode').textContent=route?'Все связи':report.paths.length?'Маршруты · '+report.paths.length:'Нет маршрутов';
   for(const key of ['account','depth','limit'])$(key).hidden=!!route;
-  $('paths').hidden=!route;
+  const direct=route?.kind==='direct';
+  $('paths').hidden=!route||direct;
+  $('transferRef').hidden=!direct;
+  $('transferRef').textContent=direct?selected.transaction_id:'';
   const {shown,links,total,count}=route?
     {shown:new Set(route.accounts),links:route.transactions.map(key=>byId.get(key))}:neighborhood(id);
-  const info=route?routeName(route)+' · '+money(route.start_amount)+' → '+money(route.end_amount):
+  const info=direct?'Числа в узлах показывают риск счетов':
+    route?routeName(route)+' · '+money(route.start_amount)+' → '+money(route.end_amount):
     'Счета '+shown.size+' из '+count+' · Переводы '+links.length+' из '+total;
   $('info').textContent=info;
   updatePlayer(links,sameRoute);
   drawNetwork(id,shown,links,sameRoute);
-  details(accounts.get(id));
+  if(!presentation)details(accounts.get(id));
 }
 
 // A route has a chronological order. Elsewhere only the visible directions are known.
@@ -1239,6 +1638,7 @@ function graphRoles(shown,links,path){
   const roles=new Map();
   if(path){
     const first=path.accounts[0],last=path.accounts.at(-1);
+    if(path.kind==='direct'&&first===last)return roles.set(first,'Самоперевод');
     for(const id of path.accounts){
       if(id===first)roles.set(id,path.kind==='circle'?'Старт и возврат':'Отправитель');
       else roles.set(id,id===last?'Получатель':'Посредник');
@@ -1331,7 +1731,7 @@ function inspectNetwork(vertices,connections,dense){
     tip.hidden=false;
   }
   graph.onpointerover=e=>{
-    if(e.pointerType==='touch'||e.buttons)return;
+    if(e.pointerType==='touch'||e.buttons||drag)return;
     inspect(e.target.matches('.edgeHit')?e.target.nextElementSibling:e.target.closest('g[role],.edge'));
   };
   graph.onfocusin=e=>{if(e.target.matches(':focus-visible'))inspect(e.target.closest('g[role]'))};
@@ -1341,9 +1741,15 @@ function inspectNetwork(vertices,connections,dense){
 }
 function drawNetwork(id,shown,links,keepView=false){
   clearInspection();
+  drag=null;
   const vertices=new Map(),connections=new Map();
   graph.replaceChildren();
-  if(!keepView)transform(1);
+  if(!keepView){
+    moved.clear();
+    transform(1);
+  }
+  $('resetNodes').hidden=!moved.size;
+  const redraw=new Map();
   const roles=graphRoles(shown,links,route);
   if(!keepView)showRoles(roles);
   // Keep large graphs legible. All IDs and roles are also listed below the graph.
@@ -1355,12 +1761,16 @@ function drawNetwork(id,shown,links,keepView=false){
   const dense=others.length>16;
   others.forEach((a,i)=>{
     const angle=2*Math.PI*i/others.length-(horizontal?Math.PI:Math.PI/2);
-    if(dense){
+    if(route?.kind==='direct'){
+      positions.set(a,[others.length===1?0:i===0?-182:182,20]);
+    }else if(dense){
       const cols=Math.ceil(Math.sqrt(others.length*1.65)),rows=Math.ceil(others.length/cols);
       positions.set(a,[(i%cols-(cols-1)/2)*500/cols,(Math.floor(i/cols)-(rows-1)/2)*290/rows+ (Math.floor(i/cols)>=(rows-1)/2?20:-20)]);
     }else if(id===null&&others.length===1)positions.set(a,[0,0]);
     else positions.set(a,[232*Math.cos(angle),(inlineRoles?111:137)*Math.sin(angle)]);
   });
+  const aboveNodes=new Set([...positions].filter(([,point])=>point[1]<-10).map(([key])=>key));
+  for(const [key,position] of moved)if(positions.has(key))positions.set(key,position);
   const defs=svg('defs');
   graph.append(defs);
   const edges=new Map();
@@ -1372,10 +1782,7 @@ function drawNetwork(id,shown,links,keepView=false){
   let motion;
   for(const group of edges.values()){
     const t=group.includes(selected)?selected:group[0];
-    const [x,y]=positions.get(t.sender_account),[u,v]=positions.get(t.receiver_account);
-    const len=Math.hypot(u-x,v-y)||1,dx=(u-x)/len,dy=(v-y)/len;
     const offset=edges.has(JSON.stringify(pair(t).reverse()))?5:0;
-    const bend=dense?0:Math.min(24,len*(offset ? .09 : .045));
     const radius=dense?6:21;
     const stroke=t===selected?'#315ee8':color(t.risk_score);
     const arrow=t===selected?'arrowSelected':'arrow'+stroke.slice(1);
@@ -1384,9 +1791,9 @@ function drawNetwork(id,shown,links,keepView=false){
       marker.append(svg('path',{d:'M0 0L6 3L0 6Z',fill:stroke}));
       defs.append(marker);
     }
-    const d=t.sender_account===t.receiver_account?
-      'M'+(x-radius)+' '+y+'c-40 -55 '+(radius*2+40)+' -55 '+radius*2+' 0':
-      'M'+(x+dx*radius-dy*offset)+' '+(y+dy*radius+dx*offset)+' Q'+((x+u)/2-dy*bend)+' '+((y+v)/2+dx*bend)+' '+(u-dx*radius-dy*offset)+' '+(v-dy*radius+dx*offset);
+    const geometry=()=>edgePath(positions.get(t.sender_account),positions.get(t.receiver_account),radius,offset,dense);
+    const d=geometry();
+    const layers=[];
     const edge=svg('path',{d,fill:'none',stroke,'stroke-width':t===selected?3:dense?0.8:2,opacity:dense?.55:1,'marker-end':'url(#'+arrow+')'});
     connections.set(edge,group);
     edge.classList.add('edge');
@@ -1395,19 +1802,31 @@ function drawNetwork(id,shown,links,keepView=false){
     edge.onclick=()=>route?jump(links.indexOf(t)):focusAccount(t.sender_account,t);
     if(route&&t===selected){
       edge.classList.add('activeEdge');
-      graph.append(svg('path',{d,fill:'none',stroke,'stroke-width':11,opacity:.12,'pointer-events':'none'}));
+      const glow=svg('path',{d,fill:'none',stroke,'stroke-width':11,opacity:.12,'pointer-events':'none'});
+      layers.push(glow);
+      graph.append(glow);
       if(playback&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
         motion=svg('circle',{id:'motion',r:6,fill:'var(--blue)',stroke:'white','stroke-width':2,'pointer-events':'none'});
-        motion.append(svg('animateMotion',{path:d,dur:'2.1s',begin:'indefinite',fill:'freeze'}));
+        motion.append(svg('animateMotion',{path:d,dur:presentation?'4.6s':'2.1s',begin:'indefinite',fill:'freeze'}));
       }
     }
     if(!dense){
       // The transparent stroke extends the hit area without changing the arrow.
       const hit=svg('path',{d,fill:'none',stroke:'transparent','stroke-width':13,cursor:'pointer'});
+      layers.push(hit);
       hit.onclick=edge.onclick;
       hit.classList.add('edgeHit');
       graph.append(hit,edge);
     }else graph.append(edge);
+    layers.push(edge);
+    const refresh=()=>{
+      const path=geometry();
+      for(const layer of layers)layer.setAttribute('d',path);
+    };
+    for(const key of new Set(pair(t))){
+      if(!redraw.has(key))redraw.set(key,[]);
+      redraw.get(key).push(refresh);
+    }
   }
   for(const [a,[x,y]] of positions){
     const score=accounts.get(a).risk_score,c=color(score);
@@ -1420,7 +1839,7 @@ function drawNetwork(id,shown,links,keepView=false){
     g.append(svg('circle',{class:'vertex',r:dense?5:18,fill:c,stroke:'white','stroke-width':2}));
     const label={'text-anchor':'middle','font-weight':650};
     if(!dense)g.append(svg('text',{...label,y:5,fill:'white','font-size':13},score));
-    const above=y < -10;
+    const above=aboveNodes.has(a);
     const labelY=above ? -30 : 39;
     const shortId=a.length>12?a.slice(0,10)+'…':a;
     const name=svg('text',{...label,class:'accountLabel',y:dense?12:labelY,fill:'#1c3452',
@@ -1444,6 +1863,14 @@ function drawNetwork(id,shown,links,keepView=false){
     g.onclick=()=>focusAccount(a);
     g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusAccount(a)}};
   }
+  moveVertex=(vertex,point)=>{
+    const key=vertices.get(vertex);
+    if(!key)return;
+    moved.set(key,point);
+    positions.set(key,point);
+    vertex.setAttribute('transform','translate('+point.join(' ')+')');
+    for(const refresh of redraw.get(key)||[])refresh();
+  };
   inspectNetwork(vertices,connections,dense);
   if(route){
     if(motion){
@@ -1467,7 +1894,10 @@ $('mode').onclick=()=>{
     report.paths.find(p=>p.accounts.includes($('account').value))||report.paths[0];
   showRoute(p,p.transactions.includes(selected?.transaction_id)?selected:null);
 };
-$('paths').onchange=()=>showRoute(report.paths[$('paths').value]);
+$('paths').onchange=()=>{
+  showRoute(report.paths[$('paths').value]);
+  if(presentation)$('play').click();
+};
 $('review').onclick=()=>{
   const id=$('account').value;
   if(marked.has(id))marked.delete(id);else marked.add(id);
