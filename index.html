@@ -583,6 +583,68 @@ article:first-child .trendPopup{left:0;transform:none}
   .routeResult div{font-weight:600;margin-top:2px;color:var(--ink)}
 }
 
+@media screen{
+  #analysisTools{display:flex;gap:8px;width:100%}
+  #analysisTools button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;padding:8px 5px;color:var(--brand);background:var(--soft)}
+  #analysisTools button:hover,#analysisTools [aria-expanded=true]{background:var(--wash);border-color:var(--blue)}
+  #analysisTools svg{width:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+  #timePanel{background:var(--soft);padding:11px 13px;width:100%;border:1px solid var(--line);border-radius:12px;font-size:13px;min-width:0}
+  .timeRow{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .timeRow:first-child{flex-wrap:wrap}
+  #timeCount,#cutoff{font-variant-numeric:tabular-nums}
+  #timeRange{margin:0 3px;cursor:pointer;accent-color:var(--blue);min-width:28px;background:none;padding:0}
+  #timePanel button{display:grid;place-items:center;padding:0;width:30px;height:30px;flex:none;font-size:19px}
+  #timePanel #timePlay{font-size:13px}
+  #timePanel #timeAll{font-size:12px;width:auto;padding:0 8px;color:var(--brand)}
+  #timePanel>small{display:block;font-size:11px;line-height:1.4}
+  #timeEvent{color:var(--brand);font-size:12px;font-weight:600;overflow-wrap:anywhere;margin-bottom:5px}
+  .edge.newTransfer{filter:drop-shadow(0 1px 3px var(--blue))}
+  body:has(#compareDialog[open]){overflow:hidden}
+  #compareDialog{padding:0;width:min(810px,95vw);max-width:96vw;max-height:92dvh;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 25px 80px #05163042;font-size:14px}
+  #compareDialog::backdrop{background:#04102799}
+  .compareHeader{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--paper);padding:16px 24px;border-bottom:1px solid var(--line);z-index:1}
+  #compareTitle{font-size:21px;letter-spacing:-.5px}
+  #compareClose,#swapAccounts{font-size:21px;padding:0;width:34px;height:34px}
+  .compareBody{padding:14px 24px 20px;overflow-wrap:anywhere}
+  .comparePick,.comparePair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .comparePick{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;margin:16px 0 12px}
+  .comparePick label{font-size:12px;color:var(--muted);font-weight:600}
+  .comparePick select{display:block;width:100%;font-size:15px;margin-top:5px;color:var(--ink)}
+  #swapAccounts{color:var(--brand);margin-bottom:3px}
+  .compareCard{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}
+  .compareCard .row{justify-content:space-between;gap:6px}
+  .compareCard .row button{padding:0;background:transparent;border:0;overflow-wrap:anywhere;color:var(--brand);font-size:15px}
+  .compareMetric{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-top:9px;font-size:13px;color:var(--secondary)}
+  .compareMetric b{color:var(--ink)}
+  #comparison h3{font-size:15px;display:flex;align-items:center;gap:8px;margin:18px 0 8px}
+  #comparison h3 span{color:var(--brand);background:var(--wash);border-radius:6px;font-size:12px;padding:2px 7px}
+  #comparison{margin-bottom:16px}
+  .compareFlow{color:var(--secondary);font-size:13px;overflow-wrap:anywhere}
+  .compareFlow b{display:block;margin-top:4px;font-size:15px;color:var(--ink)}
+  .compareList{max-height:172px;overflow:auto;margin-top:8px}
+  .compareList button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 6px;border:none;border-radius:0;border-top:1px solid var(--line);text-align:left;font-size:13px;overflow-wrap:anywhere}
+  .compareList button>span:first-child{color:var(--brand)}
+  .compareList small{display:block;font-weight:400;margin-top:3px}
+  .compareList button>span:last-child{text-align:right}
+  .compareList .mutual{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .compareList .sharedPath{grid-template-columns:auto minmax(0,1fr) auto}
+  .compareEmpty{color:var(--muted);background:var(--soft);padding:10px 12px;border-radius:8px;font-size:13px}
+}
+@media screen and (max-width:560px){
+  #analysisTools{gap:5px}
+  #analysisTools button{font-size:11px;gap:4px}
+  #timePanel{padding:8px}
+  .compareHeader,.compareBody{padding:12px}
+  #compareTitle{font-size:17px}
+  .comparePick,.comparePair{gap:7px}
+  .comparePick select{font-size:13px;padding:8px 4px}
+  .compareCard{padding:9px}
+  .compareCard .row button,.compareFlow b{font-size:13px}
+  .compareMetric,.compareFlow,.compareList button,.compareList small{font-size:12px}
+  .compareMetric b{width:100%}
+  .compareList button:not(.mutual){grid-template-columns:minmax(0,1fr) auto}
+  .compareList button:not(.mutual)>span:nth-child(2){grid-column:1/-1;grid-row:2}
+}
 </style>
 <body>
 <div class="top"><header>
@@ -651,7 +713,24 @@ article:first-child .trendPopup{left:0;transform:none}
 <select id="paths" aria-label="Маршрут"></select>
 <strong id="transferRef" hidden></strong>
 <div class="end zoomTools"><button id="resetNodes" title="Вернуть узлы на исходные места" aria-label="Сбросить расположение узлов" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v6h6M4 9a8 8 0 1 1 1 8"/></svg></button><button id="minus" aria-label="Уменьшить">−</button> <button id="fit" title="Сбросить масштаб">100%</button> <button id="plus" aria-label="Увеличить">+</button></div></div>
-<div class="row pad graphInfo"><small id="info"></small><small class="end" id="graphHint"></small></div>
+<div class="row pad graphInfo"><small id="info"></small><small class="end" id="graphHint"></small>
+  <div id="analysisTools">
+    <button id="timeToggle" aria-expanded="false" aria-controls="timePanel"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>Временная шкала</button>
+    <button id="compareOpen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14l-4-4m4 12H3l4 4"/></svg>Сравнить счета</button>
+  </div>
+  <div id="timePanel" hidden>
+    <div class="timeRow"><strong id="cutoff"></strong><small id="timeCount"></small></div>
+    <div class="timeRow">
+      <button id="timePlay" class="primary" aria-label="Воспроизвести шкалу"></button>
+      <button id="timePrev" aria-label="Предыдущий момент" title="Предыдущий момент">‹</button>
+      <input id="timeRange" type="range" min="0" step="1" aria-label="Показать переводы по выбранный момент включительно">
+      <button id="timeNext" aria-label="Следующий момент" title="Следующий момент">›</button>
+      <button id="timeAll">Все даты</button>
+    </div>
+    <div id="timeEvent"></div>
+    <small>Шкала учитывает только переводы на графе. Риск и карточки — за весь файл.</small>
+  </div>
+</div>
 <div class="graphFrame">
   <div id="canvas"><svg id="graph" aria-label="Граф связей"></svg></div>
   <div id="graphTip" hidden></div>
@@ -688,6 +767,22 @@ article:first-child .trendPopup{left:0;transform:none}
 <footer>Используйте только вымышленные данные. Оценка помогает выбрать операции для проверки. Решение принимает аналитик. Отметки действуют до перезагрузки или смены данных.</footer>
 </main>
 <dialog id="stage" aria-labelledby="graphTitle"></dialog>
+<dialog id="compareDialog" aria-labelledby="compareTitle">
+  <div class="compareHeader">
+    <h2 id="compareTitle">Сравнение счетов</h2>
+    <button id="compareClose" aria-label="Закрыть сравнение" title="Закрыть (Esc)">×</button>
+  </div>
+  <div class="compareBody">
+    <small id="compareSource"></small>
+    <div class="comparePick">
+      <label>Первый счёт<select id="firstAccount"></select></label>
+      <button id="swapAccounts" title="Поменять счета местами" aria-label="Поменять счета местами">⇄</button>
+      <label>Второй счёт<select id="secondAccount"></select></label>
+    </div>
+    <div id="comparison"></div>
+    <small>Общие связи помогают выбрать операции для проверки. Сами по себе они не доказывают нарушение.</small>
+  </div>
+</dialog>
 <script>
 'use strict';
 
@@ -973,7 +1068,7 @@ function showGroup(index){
   $('groupTransfers').scrollTop=0;
   $('graphTitle').textContent='Граф группы '+(index+1);
   $('info').textContent='Счетов '+fmt(group.shown.size)+' · Операций '+fmt(group.links.length)+' · '+money(group.total);
-  drawNetwork(null,group.shown,group.links);
+  setNetwork(null,group.shown,group.links);
   const box=$('groupTransfers');
   box.replaceChildren(node('h2','Переводы группы'));
   box.append(node('small','Выберите узел, чтобы открыть счёт, или перевод для разбора причин риска.'));
@@ -995,6 +1090,8 @@ async function request(file){
     const data=await res.json();
     if(!res.ok)throw Error(data.error);
     if(stage.open)closeStage();
+    $('compareDialog').close();
+    closeTimeline(false);
     report=data;
     accounts=new Map(data.accounts.map(a=>[a.account,a]));
     byId=new Map(data.transactions.map(t=>[t.transaction_id,t]));
@@ -1032,6 +1129,7 @@ function changeTab(id){
   $('search').value=$('filter').value='';
   sort='risk_score';direction=-1;
   if(groupMode){
+    closeTimeline(false);
     pause();
     selected=route=null;
     updatePlayer([],false);
@@ -1152,6 +1250,7 @@ function leaveFullscreen(){
 }
 function closeStage(){
   if(!stage.open)return;
+  stopClock();
   const wasPresenting=!!presentation;
   pause();
   clearInspection();
@@ -1187,12 +1286,13 @@ function finishPresentation(restore){
   panX=saved.panX;
   panY=saved.panY;
   transform(saved.zoom);
+  if(saved.timeIndex!=null)openTimeline(saved.timeIndex);
   renderRows(page);
 }
 $('present').onclick=()=>{
   const path=relatedRoute();
   if(!path||presentation)return;
-  presentation={route,selected,fraction,account:$('account').value,path:$('paths').value,zoom,panX,panY,moved:new Map(moved)};
+  presentation={route,selected,fraction,account:$('account').value,path:$('paths').value,zoom,panX,panY,moved:new Map(moved),timeIndex:historyView?.index};
   openStage();
   panel.classList.add('presenting');
   $('story').hidden=false;
@@ -1309,7 +1409,7 @@ $('seek').oninput=()=>{
     paintProgress();
   }
 };
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopClock()}});
 
 function updatePlayer(links,sameRoute){
   $('player').hidden=!route;
@@ -1755,6 +1855,7 @@ graph.onpointermove=e=>{
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.moving){
     if(Math.hypot(dx,dy)<5)return;
+    stopClock();
     drag.moving=true;
     graph.setPointerCapture(e.pointerId);
     clearInspection();
@@ -1781,9 +1882,233 @@ $('plus').onclick=()=>transform(zoom*1.5);
 $('fit').onclick=()=>transform(1);
 $('resetNodes').onclick=()=>{
   moved.clear();
+  if(historyView)return showMoment(historyView.index);
   if(tab==='groups')showGroup(groupIndex);
   else draw(true);
 };
+
+// Keep the layout of the full graph stable while revealing its transfers in time order.
+let network=null,historyView=null,clockTimer=null;
+function setNetwork(id,shown,links,keepView=false){
+  closeTimeline(false);
+  network={id,shown,links,info:$('info').textContent};
+  $('analysisTools').hidden=!!route;
+  $('timeToggle').disabled=!links.length;
+  $('compareOpen').disabled=accounts.size<2;
+  $('compareOpen').title=accounts.size<2?'Для сравнения нужны два разных счёта':'Сравнить два счёта из файла';
+  drawNetwork(id,shown,links,keepView);
+}
+function stopClock(){
+  clearInterval(clockTimer);
+  clockTimer=null;
+  $('timePlay').textContent='▶';
+  $('timePlay').title='Воспроизвести шкалу';
+  $('timePlay').setAttribute('aria-label',$('timePlay').title);
+}
+function closeTimeline(restore=true){
+  if(!historyView)return;
+  stopClock();
+  historyView=null;
+  $('timeToggle').setAttribute('aria-expanded','false');
+  $('timePanel').hidden=true;
+  if(restore){
+    $('info').textContent=network.info;
+    drawNetwork(network.id,network.shown,network.links,true);
+    showRoles(graphRoles(network.shown,network.links,null));
+  }
+}
+function openTimeline(index=0){
+  if(route||!network?.links.length)return;
+  const ordered=network.links.slice().sort((a,b)=>a.timestamp.localeCompare(b.timestamp));
+  const moments=[];
+  // All transfers at the same time appear together, independent of CSV row order.
+  for(const [i,t] of ordered.entries()){
+    if(t.timestamp!==moments.at(-1)?.stamp)moments.push({stamp:t.timestamp,start:i});
+    moments.at(-1).end=i+1;
+  }
+  const ids=new Set(ordered.map(t=>t.transaction_id));
+  const circles=report.paths.filter(p=>p.kind==='circle'&&p.transactions.every(id=>ids.has(id)));
+  historyView={ordered,moments,circles};
+  $('timeToggle').setAttribute('aria-expanded','true');
+  $('timePanel').hidden=false;
+  $('timeRange').max=moments.length-1;
+  $('timePlay').disabled=$('timeRange').disabled=moments.length===1;
+  stopClock();
+  showMoment(index);
+}
+function showMoment(index){
+  const {ordered,moments}=historyView;
+  const {stamp,start,end}=moments[index];
+  historyView.index=index;
+  const links=ordered.slice(0,end),shown=new Set(network.id===null?[]:[network.id]);
+  for(const t of links)shown.add(t.sender_account).add(t.receiver_account);
+  const t=ordered[start],batch=ordered.slice(start,end);
+  $('timeRange').value=index;
+  $('timeRange').setAttribute('aria-valuetext',stamp);
+  $('cutoff').textContent=stamp.slice(0,10).split('-').reverse().join('.')+' · '+stamp.slice(11);
+  $('timeCount').textContent='Переводы '+fmt(end)+' из '+fmt(ordered.length);
+  $('timeEvent').textContent=batch.length===1?t.transaction_id+' · '+pair(t).join(' → ')+' · '+money(t.amount):
+    'Одновременно переводов '+fmt(batch.length)+' · '+money(batch.reduce((sum,r)=>sum+r.amount,0));
+  for(const path of historyView.circles){
+    if(byId.get(path.transactions.at(-1)).timestamp===stamp){
+      $('timeEvent').append(' · Замкнулся круг на '+path.accounts[0]);
+    }
+  }
+  $('info').textContent='Счета '+fmt(shown.size)+' из '+fmt(network.shown.size)+' · '+money(links.reduce((sum,r)=>sum+r.amount,0));
+  $('timePrev').disabled=!index;
+  $('timeAll').disabled=$('timeNext').disabled=index===moments.length-1;
+  if(index===moments.length-1)stopClock();
+  drawNetwork(network.id,shown,links,true);
+}
+$('timeToggle').onclick=()=>historyView?closeTimeline():openTimeline();
+$('timeRange').oninput=()=>{stopClock();showMoment(Number($('timeRange').value))};
+$('timePrev').onclick=()=>{stopClock();showMoment(historyView.index-1)};
+$('timeNext').onclick=()=>{stopClock();showMoment(historyView.index+1)};
+$('timeAll').onclick=()=>showMoment(historyView.moments.length-1);
+$('timePlay').onclick=()=>{
+  if(clockTimer)return stopClock();
+  if($('timeNext').disabled)showMoment(0);
+  $('timePlay').textContent='Ⅱ';
+  $('timePlay').title='Пауза';
+  $('timePlay').setAttribute('aria-label','Пауза');
+  clockTimer=setInterval(()=>showMoment(historyView.index+1),1100);
+};
+
+// Compare the full file independently of the current graph's time, depth and limit.
+const compareDialog=$('compareDialog');
+function compareAccountCard(id,rows){
+  const card=node('div',null,'compareCard'),title=node('div',null,'row');
+  const open=action(id+' ↗',()=>openCompared(id));
+  open.title='Открыть счёт '+id;
+  title.append(open,badge(accounts.get(id)));
+  card.append(title);
+  const peers=new Map();
+  for(const t of rows){
+    const other=t.sender_account===id?t.receiver_account:t.sender_account;
+    if(other===id)continue;
+    if(!peers.has(other))peers.set(other,{count:0,sum:0});
+    const peer=peers.get(other);
+    peer.count++;
+    peer.sum+=t.amount;
+  }
+  for(const [label,field,other] of [['Входящие','receiver_account','sender_account'],['Исходящие','sender_account','receiver_account']]){
+    const side=flow(rows,id,field,other);
+    const line=node('div',null,'compareMetric');
+    line.append(node('span',label+' · '+fmt(side.count)),node('b',money(side.total)));
+    card.append(line);
+  }
+  const line=node('div',null,'compareMetric');
+  line.append(node('span','Контрагенты'),node('b',fmt(peers.size)));
+  card.append(line);
+  return {card,peers};
+}
+function openCompared(id,t=null,path=null){
+  compareDialog.close();
+  focusAccount(id,t);
+  if(path)showRoute(path);
+  if(stage.open)$('inspector').scrollTop=0;
+  else panel.scrollIntoView({block:'start'});
+}
+function renderComparison(){
+  const a=$('firstAccount').value,b=$('secondAccount').value,box=$('comparison');
+  box.replaceChildren();
+  if(a===b){
+    box.append(node('div','Выберите два разных счёта.','compareEmpty'));
+    return;
+  }
+  const rows=id=>report.transactions.filter(t=>t.sender_account===id||t.receiver_account===id);
+  const leftRows=rows(a),left=compareAccountCard(a,leftRows),right=compareAccountCard(b,rows(b));
+  const cards=node('div',null,'comparePair');
+  cards.append(left.card,right.card);
+  box.append(cards);
+  const heading=(label,count)=>{
+    const h=node('h3',label);
+    h.append(node('span',fmt(count)));
+    box.append(h);
+  };
+  const cell=(name,description)=>{
+    const entry=node('span',name);
+    entry.append(node('small',description));
+    return entry;
+  };
+  const direct=leftRows.filter(t=>t.sender_account===b||t.receiver_account===b);
+  heading('Переводы между счетами',direct.length);
+  if(direct.length){
+    const directions=node('div',null,'comparePair'),list=node('div',null,'compareList');
+    for(const [from,to] of [[a,b],[b,a]]){
+      const matches=direct.filter(t=>t.sender_account===from);
+      const summary=node('div',from+' → '+to,'compareFlow');
+      summary.append(node('b',money(matches.reduce((s,t)=>s+t.amount,0))+' · '+fmt(matches.length)+' оп.'));
+      directions.append(summary);
+    }
+    for(const t of direct){
+      const button=action(null,()=>openCompared(t.sender_account,t));
+      button.append(cell(t.transaction_id,t.timestamp),node('span',pair(t).join(' → ')),cell(money(t.amount),'Риск '+t.risk_score+'/100'));
+      list.append(button);
+    }
+    box.append(directions,list);
+  }else box.append(node('div','Прямых переводов между счетами нет.','compareEmpty'));
+  const common=[...left.peers.keys()].filter(id=>right.peers.has(id));
+  const count=id=>left.peers.get(id).count+right.peers.get(id).count;
+  common.sort((x,y)=>count(y)-count(x)||x.localeCompare(y));
+  heading('Общие контрагенты',common.length);
+  if(common.length){
+    const list=node('div',null,'compareList');
+    for(const id of common){
+      const button=action(null,()=>openCompared(id));
+      button.className='mutual';
+      button.append(cell(id+' ↗','Риск '+accounts.get(id).risk_score+'/100'));
+      for(const [key,side] of [[a,left],[b,right]]){
+        const peer=side.peers.get(id);
+        button.append(cell(key,money(peer.sum)+' · '+fmt(peer.count)+' оп.'));
+      }
+      list.append(button);
+    }
+    box.append(node('small','Для каждого счёта указаны сумма и число переводов в обоих направлениях.'),list);
+  }else box.append(node('div','Общих контрагентов в файле нет.','compareEmpty'));
+  const paths=report.paths.filter(p=>p.accounts.includes(a)&&p.accounts.includes(b));
+  heading('Общие маршруты',paths.length);
+  if(paths.length){
+    const list=node('div',null,'compareList');
+    for(const path of paths){
+      const button=action(null,()=>openCompared(path.accounts[0],null,path));
+      button.className='sharedPath';
+      button.append(node('span',routeName(path)+' '+(report.paths.indexOf(path)+1)),
+        node('span',path.accounts.join(' → ')),node('span','Открыть ↗'));
+      list.append(button);
+    }
+    box.append(list);
+  }else box.append(node('div','Система не нашла цепочек или кругов с обоими счетами.','compareEmpty'));
+}
+$('compareOpen').onclick=()=>{
+  stopClock();
+  const group=tab==='groups';
+  const first=group?network.links[0].sender_account:$('account').value;
+  const candidates=new Map();
+  for(const t of group?network.links:report.transactions){
+    if(!pair(t).includes(first))continue;
+    const other=t.sender_account===first?t.receiver_account:t.sender_account;
+    if(other!==first)candidates.set(other,(candidates.get(other)||0)+1);
+  }
+  const ids=[...accounts.keys()].sort();
+  const second=(selected&&pair(selected).find(id=>id!==first))||
+    [...candidates.keys()].sort((a,b)=>candidates.get(b)-candidates.get(a))[0]||ids.find(id=>id!==first);
+  for(const [name,id] of [['firstAccount',first],['secondAccount',second]]){
+    $(name).replaceChildren(...ids.map(key=>new Option(key,key)));
+    $(name).value=id;
+  }
+  $('compareSource').textContent=$('source').textContent.replace(/^●\s*/,'')+' · Все операции файла · '+fmt(report.transactions.length);
+  renderComparison();
+  compareDialog.showModal();
+  compareDialog.scrollTop=0;
+};
+$('firstAccount').onchange=$('secondAccount').onchange=renderComparison;
+$('swapAccounts').onclick=()=>{
+  const a=$('firstAccount'),b=$('secondAccount');
+  [a.value,b.value]=[b.value,a.value];
+  renderComparison();
+};
+$('compareClose').onclick=()=>compareDialog.close();
 
 function neighborhood(id){
   let nodes=new Set([id]);
@@ -1828,7 +2153,7 @@ function draw(sameRoute=false){
     'Счета '+shown.size+' из '+count+' · Переводы '+links.length+' из '+total;
   $('info').textContent=info;
   updatePlayer(links,sameRoute);
-  drawNetwork(id,shown,links,sameRoute);
+  setNetwork(id,shown,links,sameRoute);
   if(!presentation)details(accounts.get(id));
 }
 
@@ -1950,15 +2275,17 @@ function drawNetwork(id,shown,links,keepView=false){
   $('resetNodes').hidden=!moved.size;
   const redraw=new Map();
   const roles=graphRoles(shown,links,route);
-  if(!keepView)showRoles(roles);
+  if(!keepView||historyView)showRoles(roles);
   // Keep large graphs legible. All IDs and roles are also listed below the graph.
-  const inlineRoles=shown.size<=10;
+  const layout=historyView?network.shown:shown;
+  const inlineRoles=layout.size<=10;
   const centered=id!==null&&!route;
-  const positions=new Map(),others=[...shown].filter(a=>!centered||a!==id);
+  const positions=new Map(),others=[...layout].filter(a=>!centered||a!==id);
   if(centered)positions.set(id,[0,0]);
   const horizontal=id===null&&others.length===2;
   const dense=others.length>16;
   others.forEach((a,i)=>{
+    if(!shown.has(a))return;
     const angle=2*Math.PI*i/others.length-(horizontal?Math.PI:Math.PI/2);
     if(route?.kind==='direct'){
       positions.set(a,[others.length===1?0:i===0?-182:182,20]);
@@ -1979,7 +2306,8 @@ function drawNetwork(id,shown,links,keepView=false){
     edges.get(key).push(t);
   }
   for(const group of edges.values()){
-    const t=group.includes(selected)?selected:group[0];
+    const t=historyView?group.at(-1):group.includes(selected)?selected:group[0];
+    const latest=historyView&&t.timestamp===historyView.moments[historyView.index].stamp;
     const offset=edges.has(JSON.stringify(pair(t).reverse()))?5:0;
     const radius=dense?6:21;
     const stroke=t===selected?'#315ee8':color(t.risk_score);
@@ -1995,6 +2323,11 @@ function drawNetwork(id,shown,links,keepView=false){
     const edge=svg('path',{d,fill:'none',stroke,'stroke-width':t===selected?3:dense?0.8:2,opacity:dense?.55:1,'marker-end':'url(#'+arrow+')'});
     connections.set(edge,group);
     edge.classList.add('edge');
+    if(latest){
+      edge.classList.add('newTransfer');
+      edge.setAttribute('stroke-width',dense?2:3.5);
+      edge.setAttribute('opacity',1);
+    }
     if(t===selected)edge.classList.add('selectedEdge');
     edge.append(svg('title',{},group.map(r=>r.transaction_id+' · '+money(r.amount)+' · '+r.risk_score+'/100').join('\n')));
     edge.onclick=()=>route?jump(links.indexOf(t)):focusAccount(t.sender_account,t);
