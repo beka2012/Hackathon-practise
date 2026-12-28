@@ -1,4 +1,4 @@
-"""Generate the draft PDF; only docs tooling requires reportlab."""
+"""Generate the project PDF; only docs tooling requires reportlab."""
 from pathlib import Path
 import os
 from reportlab.pdfgen import canvas
@@ -19,9 +19,9 @@ pdfmetrics.registerFont(TTFont("Body",str(regular)))
 pdfmetrics.registerFont(TTFont("Bold",str(bold)))
 W,H=A4
 navy=HexColor("#10243A"); teal=HexColor("#097D76"); gray=HexColor("#466073"); light=HexColor("#E9F3F2")
-c=canvas.Canvas(str(ROOT/"TRACE_Lite_draft.pdf"),pagesize=A4)
-c.setTitle("TRACE Lite | Balakailar | Черновик отчёта")
-pages=(ROOT/"REPORT_DRAFT.md").read_text(encoding="utf-8-sig").split("---PAGE---")
+c=canvas.Canvas(str(ROOT/"TRACE_Lite.pdf"),pagesize=A4,invariant=1)
+c.setTitle("TRACE Lite | Balakailar | Отчёт проекта")
+pages=(ROOT/"REPORT.md").read_text(encoding="utf-8-sig").split("---PAGE---")
 def block(text,y,font,size,leading,color,max_width=W-100):
     c.setFont(font,size); c.setFillColor(color)
     lines=simpleSplit(text,font,size,max_width)
@@ -33,7 +33,7 @@ for number,page in enumerate(pages,1):
     c.setFillColor(navy); c.rect(0,H-91,W,91,fill=1,stroke=0)
     c.setFillColor(HexColor("#6BE5D4")); c.rect(50,H-78,52,3,fill=1,stroke=0)
     c.setFont("Bold",10); c.setFillColor(white); c.drawString(50,H-27,"QUATATHON 2027  /  BALAKAILAR")
-    c.setFont("Body",9); c.drawRightString(W-50,H-27,"TRACE LITE • ЧЕРНОВИК")
+    c.setFont("Body",9); c.drawRightString(W-50,H-27,"TRACE LITE • КЕЙС 02")
     y=H-56
     lines=[x.strip() for x in page.strip().splitlines() if x.strip()]
     heading=lines.pop(0).lstrip("# ")
@@ -78,4 +78,3 @@ for number,page in enumerate(pages,1):
     c.showPage()
 c.save()
 print(f"Generated {len(pages)} pages")
-
