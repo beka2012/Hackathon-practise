@@ -325,6 +325,16 @@ article:first-child .trendPopup{left:0;transform:none}
   .graphFrame{position:relative}
   #graph{background:radial-gradient(ellipse at center,#447cff0b,transparent 70%)}
   #graph .accountLabel{fill:var(--ink);stroke:var(--soft)}
+  #graph .roleTag{fill:var(--paper);stroke:var(--control)}
+  #graph .roleLabel{fill:var(--secondary)}
+  #graph .endpoint .roleTag{fill:var(--wash);stroke:var(--border-blue)}
+  #graph .endpoint .roleLabel{fill:var(--brand)}
+  #roleKey{margin:0;padding:10px 16px;border-top:none;border-bottom:1px solid var(--line)}
+  #roleKey summary{font-size:13px;font-weight:600;color:var(--brand)}
+  #roleKey small{display:block;margin:6px 0}
+  #roleList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:6px;max-height:240px;overflow:auto}
+  #roleList button{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 9px;text-align:left;overflow-wrap:anywhere}
+  #roleList span{color:var(--secondary);font-size:12px;font-weight:500;flex:none}
   #graph .focusRing{stroke:var(--blue);fill:var(--wash)}
   #graph .vertex{stroke:var(--paper)}
   #graph .mutedLink{opacity:.25}
@@ -456,6 +466,11 @@ article:first-child .trendPopup{left:0;transform:none}
   <div id="track" role="group" aria-label="Шаги маршрута"></div>
 </div>
 <div class="row muted legend"><span><i style="background:#0a9c81"></i>Низкий</span><span><i style="background:#e59813"></i>Средний</span><span><i style="background:#e34260"></i>Высокий</span><span id="activeKey" hidden><i style="background:var(--blue)"></i>Текущий</span></div>
+<details id="roleKey">
+  <summary>Роли счетов на графе</summary>
+  <small id="roleHelp"></small>
+  <div id="roleList"></div>
+</details>
 <div class="pad" id="groupTransfers" hidden></div>
 <div class="pad" id="accountDetails"><div id="steps"></div><div id="details"></div><button id="review"></button></div>
 </section></div></div>
@@ -1219,6 +1234,46 @@ function draw(sameRoute=false){
   details(accounts.get(id));
 }
 
+// A route has a chronological order. Elsewhere only the visible directions are known.
+function graphRoles(shown,links,path){
+  const roles=new Map();
+  if(path){
+    const first=path.accounts[0],last=path.accounts.at(-1);
+    for(const id of path.accounts){
+      if(id===first)roles.set(id,path.kind==='circle'?'Старт и возврат':'Отправитель');
+      else roles.set(id,id===last?'Получатель':'Посредник');
+    }
+    return roles;
+  }
+  const incoming=new Set(),outgoing=new Set(),self=new Set();
+  for(const {sender_account:from,receiver_account:to} of links){
+    if(from===to){self.add(from);continue}
+    outgoing.add(from);
+    incoming.add(to);
+  }
+  for(const id of shown){
+    let label=self.has(id)?'Самоперевод':'Нет переводов';
+    if(outgoing.has(id))label=incoming.has(id)?'Обе роли':'Отправитель';
+    else if(incoming.has(id))label='Получатель';
+    roles.set(id,label);
+  }
+  return roles;
+}
+
+function showRoles(roles){
+  $('roleHelp').textContent=route?
+    'Посредник получает и отправляет средства на соседних шагах выбранного маршрута. Роль не определяет риск.':
+    'Учитываются только показанные переводы. «Обе роли» означает, что счёт получает и отправляет средства. Для поиска посредников откройте маршрут.';
+  const list=$('roleList');
+  list.replaceChildren();
+  for(const [id,role] of roles){
+    const button=action(id,()=>focusAccount(id));
+    button.append(node('span',role));
+    button.setAttribute('aria-label',id+' · '+role);
+    list.append(button);
+  }
+}
+
 // Highlight only direct neighbours and transfers visible at the current depth and limit.
 function inspectNetwork(vertices,connections,dense){
   const tip=$('graphTip');
@@ -1268,7 +1323,7 @@ function inspectNetwork(vertices,connections,dense){
         return row;
       };
       tip.replaceChildren(node('strong',id+' · Риск '+accounts.get(id).risk_score+'/100'),
-        node('small','Переводы на графе'),line('Входящие',incoming),line('Исходящие',outgoing));
+        node('small',target.dataset.role+' · '+(route?'на маршруте':'на графе')),line('Входящие',incoming),line('Исходящие',outgoing));
     }
     const frame=tip.parentElement.getBoundingClientRect(),box=target.getBoundingClientRect();
     tip.classList.toggle('right',box.left+box.width/2<frame.left+frame.width/2);
@@ -1289,6 +1344,10 @@ function drawNetwork(id,shown,links,keepView=false){
   const vertices=new Map(),connections=new Map();
   graph.replaceChildren();
   if(!keepView)transform(1);
+  const roles=graphRoles(shown,links,route);
+  if(!keepView)showRoles(roles);
+  // Keep large graphs legible. All IDs and roles are also listed below the graph.
+  const inlineRoles=shown.size<=10;
   const centered=id!==null&&!route;
   const positions=new Map(),others=[...shown].filter(a=>!centered||a!==id);
   if(centered)positions.set(id,[0,0]);
@@ -1300,7 +1359,7 @@ function drawNetwork(id,shown,links,keepView=false){
       const cols=Math.ceil(Math.sqrt(others.length*1.65)),rows=Math.ceil(others.length/cols);
       positions.set(a,[(i%cols-(cols-1)/2)*500/cols,(Math.floor(i/cols)-(rows-1)/2)*290/rows+ (Math.floor(i/cols)>=(rows-1)/2?20:-20)]);
     }else if(id===null&&others.length===1)positions.set(a,[0,0]);
-    else positions.set(a,[232*Math.cos(angle),137*Math.sin(angle)]);
+    else positions.set(a,[232*Math.cos(angle),(inlineRoles?111:137)*Math.sin(angle)]);
   });
   const defs=svg('defs');
   graph.append(defs);
@@ -1352,18 +1411,38 @@ function drawNetwork(id,shown,links,keepView=false){
   }
   for(const [a,[x,y]] of positions){
     const score=accounts.get(a).risk_score,c=color(score);
-    const g=svg('g',{transform:'translate('+x+' '+y+')',role:'button',tabindex:0,'aria-label':a+' · '+score});
+    const role=roles.get(a);
+    const g=svg('g',{transform:'translate('+x+' '+y+')',role:'button',tabindex:0,
+      'data-role':role,'aria-label':a+' · '+score+' · '+role});
     vertices.set(g,a);
     if(!dense)g.append(svg('circle',{r:23,fill:c,opacity:.12}));
     if(a===id)g.append(svg('circle',{class:'focusRing',r:dense?10:26,fill:'#dce7ff',stroke:'#315ee8','stroke-width':2}));
     g.append(svg('circle',{class:'vertex',r:dense?5:18,fill:c,stroke:'white','stroke-width':2}));
     const label={'text-anchor':'middle','font-weight':650};
     if(!dense)g.append(svg('text',{...label,y:5,fill:'white','font-size':13},score));
-    const labelY=y < -10 ? -28 : 37;
-    g.append(svg('text',{...label,class:'accountLabel',y:dense?12:labelY,fill:'#1c3452','font-size':dense?5:13,stroke:'#f8faff','stroke-width':dense?1:4,'paint-order':'stroke'},a.length>12?a.slice(0,10)+'…':a));
+    const above=y < -10;
+    const labelY=above ? -30 : 39;
+    const shortId=a.length>12?a.slice(0,10)+'…':a;
+    const name=svg('text',{...label,class:'accountLabel',y:dense?12:labelY,fill:'#1c3452',
+      'font-size':dense?5:inlineRoles?14:13,stroke:'#f8faff','stroke-width':dense?1:4,'paint-order':'stroke'},shortId);
+    g.append(name);
+    graph.append(g);
+    if(inlineRoles){
+      const cy=above ? -54 : 55;
+      const endpoint=route&&(a===route.accounts[0]||a===route.accounts.at(-1));
+      const tag=svg('g',{class:endpoint?'endpoint':'role'});
+      const text=svg('text',{'text-anchor':'middle',class:'roleLabel',y:cy+5,'font-size':14,'font-weight':600},role);
+      tag.append(text);
+      g.append(tag);
+      if(name.getComputedTextLength()>118){
+        name.setAttribute('textLength',118);
+        name.setAttribute('lengthAdjust','spacingAndGlyphs');
+      }
+      const width=Math.ceil(text.getComputedTextLength())+16;
+      tag.prepend(svg('rect',{class:'roleTag',x:-width/2,y:cy-11,width,height:22,rx:7}));
+    }
     g.onclick=()=>focusAccount(a);
     g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusAccount(a)}};
-    graph.append(g);
   }
   inspectNetwork(vertices,connections,dense);
   if(route){
