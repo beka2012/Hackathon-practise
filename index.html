@@ -413,6 +413,57 @@ article:first-child .trendPopup{left:0;transform:none}
   .evidence{padding:9px 0 0 17px;margin:12px 0 0;border-top:1px solid var(--line);color:var(--secondary);font-size:13px}
   .evidence li{margin:4px 0}
   #details>.row{margin-bottom:8px}
+  #rows .rowPlay{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--wash);border:1px solid var(--border-blue);color:var(--brand)}
+  #rows .rowPlay svg{width:17px;height:17px}
+  #rows .rowPlay:is(:hover,:focus-visible){background:var(--blue);color:white}
+  #rows td:has(.rowPlay),#head th:nth-child(5){width:56px;padding-inline:6px;position:sticky;right:0;background:var(--paper)}
+  #head th:nth-child(5){background:var(--soft)}
+  #rows tr:is(.selected,:hover) td:last-child{background:var(--wash)}
+  #records:has(.rowPlay) :is(th,td):nth-child(4){text-align:center}
+  #track{margin-top:3px}
+  #track button{padding-block:5px}
+  #track button::before{height:3px}
+  .timeline{display:flex;gap:12px;align-items:center;margin-top:3px}
+  #panel #speed{padding:4px 7px;font-size:12px;color:var(--brand);font-weight:650}
+  #seek{height:22px;padding:0;margin:0;accent-color:var(--blue);cursor:pointer;min-width:0;background:transparent}
+  .profile{margin:11px 0;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:13px}
+  .totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .totals>div+div{border-left:1px solid var(--line);padding-left:12px}
+  .totals b{display:block;font-size:16px;overflow-wrap:anywhere;margin-top:3px}
+  .totals small{display:flex;align-items:center;gap:5px}
+  .totals small::before{content:'↙';color:var(--low,#079b84);font-weight:700;font-size:16px}
+  .totals>div+div small::before{content:'↗';color:var(--brand)}
+  .profile details{margin-bottom:0}
+  .profile summary{color:var(--brand);font-weight:600}
+  .profile h3{font-size:13px;margin:13px 0 4px}
+  .activityPlot{display:flex;height:60px;gap:2px;border-bottom:1px solid var(--control);margin-block:7px}
+  #details .activityPlot button{display:flex;flex:1;min-width:0;align-items:end;justify-content:center;height:100%;border:none;padding:0;margin:0;background:transparent}
+  .activityPlot span{display:block;border-radius:3px 3px 0 0;width:100%;max-width:34px;background:var(--brand);opacity:.55}
+  .activityPlot button[aria-pressed=true] span{opacity:1}
+  #details .activityPlot button:is(:hover,:focus-visible){background:var(--wash)}
+  .profile .dateRange{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+  .dayStats{color:var(--secondary);font-size:12px;display:block}
+  #details .peer{width:100%;display:grid;align-items:center;gap:6px;grid-template-columns:1fr auto minmax(0,1fr);margin:0;padding:8px 1px;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left;overflow-wrap:anywhere}
+  #details .peer span{color:var(--secondary);font-weight:400}
+  #details .peer b{color:var(--ink);text-align:right}
+  @media(max-width:560px){
+    #records table:has(#head th:nth-child(5)){display:block;min-width:0}
+    #records table:has(#head th:nth-child(5)) :is(thead,tbody){display:block}
+    #head:has(th:nth-child(5)){display:flex;justify-content:space-between;background:var(--soft)}
+    #head:has(th:nth-child(5)) th{font-size:11px;padding:10px 3px;width:auto}
+    #rows tr:has(.rowPlay){
+      display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,auto) 36px;
+      gap:4px 6px;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line)
+    }
+    #rows tr:has(.rowPlay) td{border:0;padding:0;position:static;width:auto;font-size:12px}
+    #rows tr:has(.rowPlay) td:first-child small{display:inline;font-size:10px;margin-left:5px}
+    #rows tr:has(.rowPlay) td:nth-child(2){grid-area:2/1;color:var(--secondary)}
+    #rows tr:has(.rowPlay) .money{white-space:normal;max-width:110px;justify-self:end}
+    #records #rows tr:has(.rowPlay) td:nth-child(4){text-align:right}
+    #rows tr:has(.rowPlay) td:last-child{grid-area:1/3/3/4}
+    #rows .rowPlay{width:36px;height:36px}
+    #rows .pill{font-size:11px;padding:3px 6px}
+  }
   body:has(#stage[open]){overflow:hidden}
   #stage{margin:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;border:none;background:var(--page);color:var(--ink);overflow:auto;overscroll-behavior:contain}
   #stage::backdrop{background:var(--page)}
@@ -615,6 +666,12 @@ article:first-child .trendPopup{left:0;transform:none}
     </div>
   </div>
   <div id="track" role="group" aria-label="Шаги маршрута"></div>
+  <div class="timeline">
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Перемотка показа" title="Перемотка показа">
+    <select id="speed" aria-label="Скорость воспроизведения" title="Скорость воспроизведения">
+      <option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+  </div>
 </div>
 <div class="row muted legend"><span><i style="background:#0a9c81"></i>Низкий</span><span><i style="background:#e59813"></i>Средний</span><span><i style="background:#e34260"></i>Высокий</span><span id="activeKey" hidden><i style="background:var(--blue)"></i>Текущий</span></div>
 <div id="inspector">
@@ -1006,6 +1063,7 @@ function renderRows(index=0){
   const columns=tx?[['timestamp','Операция'],['sender_account','Откуда → куда'],['amount','Сумма']]:
     [['account','Счёт'],['transactions','Операций'],[null,'Основной сигнал']];
   columns.push(['risk_score','Риск']);
+  if(tx)columns.push([null,'Схема']);
   $('head').replaceChildren();
   for(const [key,label] of columns){
     const th=node('th');
@@ -1033,6 +1091,20 @@ function renderRows(index=0){
       tr.insertCell().textContent=r.reasons[0];
     }
     tr.insertCell().append(badge(r));
+    if(tx){
+      const play=action(null,event=>{
+        event.stopPropagation();
+        focusAccount(r.sender_account,r);
+        $('present').click();
+      });
+      play.className='rowPlay';
+      play.title='Показать схему перевода '+r.transaction_id;
+      play.setAttribute('aria-label',play.title);
+      const icon=svg('svg',{viewBox:'0 0 20 20','aria-hidden':true});
+      icon.append(svg('path',{d:'M6 4L16 10 6 16Z',fill:'currentColor','stroke-linejoin':'round',stroke:'currentColor'}));
+      play.append(icon);
+      tr.insertCell().append(play);
+    }
     tr.title=r.reasons.join(' • ');
     tr.classList.toggle('selected',tx?selected===r:$('account').value===r.account);
     tr.onclick=()=>{
@@ -1103,6 +1175,7 @@ function finishPresentation(restore){
   $('expand').querySelector('span').textContent='Свернуть';
   if(!restore)return;
   route=saved.route;
+  fraction=saved.fraction;
   selected=saved.selected;
   $('account').value=saved.account;
   $('paths').value=saved.path;
@@ -1119,7 +1192,7 @@ function finishPresentation(restore){
 $('present').onclick=()=>{
   const path=relatedRoute();
   if(!path||presentation)return;
-  presentation={route,selected,account:$('account').value,path:$('paths').value,zoom,panX,panY,moved:new Map(moved)};
+  presentation={route,selected,fraction,account:$('account').value,path:$('paths').value,zoom,panX,panY,moved:new Map(moved)};
   openStage();
   panel.classList.add('presenting');
   $('story').hidden=false;
@@ -1147,30 +1220,32 @@ stage.onkeydown=e=>{
 };
 
 
-let playback=null;
+let playback=null,fraction=0;
 function stepIndex(){
   return route.transactions.indexOf(selected.transaction_id);
 }
 function playbackButton(){
-  const label=playback?'Пауза':$('forward').disabled?'Повторить':'Воспроизвести';
+  const ended=fraction===1;
+  const label=playback?'Пауза':ended?'Повторить':'Воспроизвести';
   $('play').title=label;
   if(presentation){
     $('graphTitle').textContent=route?.kind==='direct'?'Показ перевода':
-      playback?'Показ маршрута':$('forward').disabled?'Конец маршрута':'Показ на паузе';
+      playback?'Показ маршрута':ended?'Конец маршрута':'Показ на паузе';
   }
   $('play').setAttribute('aria-label',label);
   $('play').querySelector('path').setAttribute('d',playback?'M3 2h4v12H3zM9 2h4v12H9z':'M4 1L15 8L4 15Z');
 }
 function pause(){
-  clearInterval(playback);
+  if(playback)cancelAnimationFrame(playback.frame);
   playback=null;
-  $('motion')?.remove();
+  if($('motion'))$('motion').id='pausedMotion';
   playbackButton();
 }
-function jump(index,automatic=false){
+function jump(index,automatic=false,position=0){
   if(!automatic)pause();
   const t=byId.get(route.transactions[index]);
   if(!t)return;
+  fraction=position;
   selected=t;
   $('account').value=t.sender_account;
   draw(true);
@@ -1180,16 +1255,60 @@ $('back').onclick=()=>jump(stepIndex()-1);
 $('forward').onclick=()=>jump(stepIndex()+1);
 $('play').onclick=()=>{
   if(playback)return pause();
-  // Only an explicit replay should rewind a selection on the last step.
-  startPlayback($('forward').disabled?0:stepIndex());
+  startPlayback(fraction===1?0:stepIndex());
 };
 function startPlayback(index){
-  playback=setInterval(()=>{
-    if($('forward').disabled)pause();
-    else jump(stepIndex()+1,true);
-  },presentation?5200:2400);
-  jump(index,true);
+  playback={last:performance.now()};
+  jump(index,true,fraction===1?0:fraction);
+  playback.frame=requestAnimationFrame(tick);
 }
+// One clock drives the slider, the moving dot and automatic step changes.
+function tick(now){
+  if(!playback)return;
+  const elapsed=Math.max(0,now-playback.last);
+  playback.last=now;
+  fraction+=elapsed*Number($('speed').value)/(presentation?5200:2400);
+  if(fraction>=1){
+    if($('forward').disabled){
+      fraction=1;
+      paintProgress();
+      pause();
+      return;
+    }
+    jump(stepIndex()+1,true);
+  }else paintProgress();
+  playback.frame=requestAnimationFrame(tick);
+}
+const reducedPlayback=matchMedia('(prefers-reduced-motion: reduce)');
+function paintProgress(){
+  const index=stepIndex();
+  $('seek').value=Math.round((index+fraction)*1000);
+  $('seek').setAttribute('aria-valuetext','Перевод '+(index+1)+' из '+route.transactions.length+', '+Math.round(fraction*100)+'%');
+  const edge=graph.querySelector('.activeEdge');
+  let dot=$('motion')||$('pausedMotion');
+  if(!edge||reducedPlayback.matches||(!playback&&!fraction)){
+    dot?.remove();
+    return;
+  }
+  if(!dot){
+    dot=svg('circle',{id:playback?'motion':'pausedMotion',r:6,fill:'var(--blue)',stroke:'white','stroke-width':2,'pointer-events':'none'});
+    graph.append(dot);
+  }
+  const point=edge.getPointAtLength(edge.getTotalLength()*fraction);
+  dot.setAttribute('cx',point.x);
+  dot.setAttribute('cy',point.y);
+}
+$('seek').oninput=()=>{
+  const position=Number($('seek').value)/1000;
+  const index=Math.min(Math.floor(position),route.transactions.length-1);
+  if(index!==stepIndex())jump(index,false,position-index);
+  else{
+    pause();
+    fraction=position-index;
+    playbackButton();
+    paintProgress();
+  }
+};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 function updatePlayer(links,sameRoute){
@@ -1209,6 +1328,7 @@ function updatePlayer(links,sameRoute){
   }
   if(!route)return;
   const index=stepIndex();
+  $('seek').max=links.length*1000;
   const direct=route.kind==='direct';
   for(const key of ['back','forward','track'])$(key).hidden=direct;
   if(presentation)renderStory();
@@ -1245,6 +1365,7 @@ function focusAccount(id,t=null){
 }
 function showRoute(p,t){
   pause();
+  fraction=0;
   route=p;
   if(p.kind!=='direct')$('paths').value=report.paths.indexOf(p);
   selected=t||byId.get(p.transactions[0]);
@@ -1260,8 +1381,9 @@ function flow(rows,id,field,other){
     count++;
     total+=t.amount;
     const peer=t[other];
-    if(!peers.has(peer))peers.set(peer,{id:peer,total:0,risk:0});
+    if(!peers.has(peer))peers.set(peer,{id:peer,count:0,total:0,risk:0});
     const link=peers.get(peer);
+    link.count++;
     link.total+=t.amount;
     link.risk=Math.max(link.risk,t.risk_score);
   }
@@ -1448,6 +1570,82 @@ function renderStory(){
   box.parentElement.scrollTop=0;
 }
 
+function accountProfile(id,rows){
+  const profile=node('div',null,'profile'),totals=node('div',null,'totals');
+  const incoming=flow(rows,id,'receiver_account','sender_account');
+  const outgoing=flow(rows,id,'sender_account','receiver_account');
+  for(const [label,side] of [['Входящие',incoming],['Исходящие',outgoing]]){
+    const item=node('div');
+    item.append(node('small',label+' · '+fmt(side.count)),node('b',money(side.total)));
+    totals.append(item);
+  }
+  const more=node('details');
+  more.open=tab==='acc'||tab==='flags';
+  more.append(node('summary','Активность и контрагенты'));
+  profile.append(totals,more);
+  // Use calendar intervals including days without transfers. Bound the plot for long histories.
+  const days=dailyStats(rows);
+  const dayNumber=date=>Date.parse(date+'T00:00:00Z')/86400000;
+  const first=dayNumber(days[0].date),last=dayNumber(days.at(-1).date);
+  const width=Math.ceil((last-first+1)/30);
+  const bins=Array.from({length:Math.ceil((last-first+1)/width)},()=>({count:0,total:0}));
+  for(const day of days){
+    const bin=bins[Math.floor((dayNumber(day.date)-first)/width)];
+    bin.count+=day.count;
+    bin.total+=day.total;
+  }
+  const peak=Math.max(...bins.map(b=>b.count));
+  const plot=node('div',null,'activityPlot'),value=node('output',null,'dayStats');
+  const date=n=>new Date(n*86400000).toISOString().slice(0,10).split('-').reverse().join('.');
+  const range=node('div',null,'dateRange');
+  range.append(node('span',date(first)));
+  if(first!==last)range.append(node('span',date(last)));
+  let current;
+  bins.forEach((bin,i)=>{
+    const from=first+i*width,to=Math.min(last,from+width-1);
+    const label=date(from)+(from===to?'':' – '+date(to))+' · Операций '+fmt(bin.count)+' · '+money(bin.total);
+    const bar=node('button'),fill=node('span');
+    fill.style.height=bin.count?Math.max(6,100*bin.count/peak)+'%':'2px';
+    if(!bin.count)fill.style.background='var(--control)';
+    bar.setAttribute('aria-label',label);
+    bar.setAttribute('aria-pressed','false');
+    bar.onpointerenter=bar.onfocus=bar.onclick=()=>{
+      current?.setAttribute('aria-pressed','false');
+      current=bar;
+      current.setAttribute('aria-pressed','true');
+      value.textContent=label;
+    };
+    bar.append(fill);
+    plot.append(bar);
+    if(!current&&bin.count===peak)bar.onclick();
+  });
+  more.append(node('h3',width===1?'Операции по дням':'Операции за периоды по '+width+' дн.'),value,plot,range);
+  const peers=new Map();
+  for(const link of [...incoming.links,...outgoing.links]){
+    if(link.id===id)continue;
+    if(!peers.has(link.id))peers.set(link.id,{id:link.id,count:0,total:0});
+    const peer=peers.get(link.id);
+    peer.count+=link.count;
+    peer.total+=link.total;
+  }
+  if(incoming.links.some(l=>l.id===id))more.append(node('small','Самоперевод учтён в обоих направлениях и один раз на диаграмме.'));
+  more.append(node('h3','Частые контрагенты'));
+  if(!peers.size)more.append(node('small','Нет переводов с другими счетами.'));
+  const top=[...peers.values()].sort((a,b)=>b.count-a.count||b.total-a.total).slice(0,3);
+  for(const peer of top){
+    const button=action(null,()=>{
+      focusAccount(peer.id);
+      $('details').querySelector('.profile details').open=true;
+      $('details').scrollIntoView({block:'nearest'});
+    });
+    button.className='peer';
+    button.title='Перейти к счёту '+peer.id;
+    button.append(node('strong',peer.id),node('span','Операций '+fmt(peer.count)),node('b',money(peer.total)));
+    more.append(button);
+  }
+  return profile;
+}
+
 function details(account){
   const box=$('details'),id=account.account;
   box.replaceChildren();
@@ -1471,6 +1669,7 @@ function details(account){
   }else{
     // The API groups identical account reasons. Link each to matching transfers on this account.
     const related=report.transactions.filter(t=>pair(t).includes(id));
+    box.append(accountProfile(id,related));
     const peak=related.find(t=>t.risk_score===account.risk_score);
     if(peak){
       const explanation=riskBreakdown(peak,false);
@@ -1779,7 +1978,6 @@ function drawNetwork(id,shown,links,keepView=false){
     if(!edges.has(key))edges.set(key,[]);
     edges.get(key).push(t);
   }
-  let motion;
   for(const group of edges.values()){
     const t=group.includes(selected)?selected:group[0];
     const offset=edges.has(JSON.stringify(pair(t).reverse()))?5:0;
@@ -1805,10 +2003,6 @@ function drawNetwork(id,shown,links,keepView=false){
       const glow=svg('path',{d,fill:'none',stroke,'stroke-width':11,opacity:.12,'pointer-events':'none'});
       layers.push(glow);
       graph.append(glow);
-      if(playback&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-        motion=svg('circle',{id:'motion',r:6,fill:'var(--blue)',stroke:'white','stroke-width':2,'pointer-events':'none'});
-        motion.append(svg('animateMotion',{path:d,dur:presentation?'4.6s':'2.1s',begin:'indefinite',fill:'freeze'}));
-      }
     }
     if(!dense){
       // The transparent stroke extends the hit area without changing the arrow.
@@ -1870,13 +2064,11 @@ function drawNetwork(id,shown,links,keepView=false){
     positions.set(key,point);
     vertex.setAttribute('transform','translate('+point.join(' ')+')');
     for(const refresh of redraw.get(key)||[])refresh();
+    if(route)paintProgress();
   };
   inspectNetwork(vertices,connections,dense);
   if(route){
-    if(motion){
-      graph.append(motion);
-      motion.firstChild.beginElement();
-    }
+    paintProgress();
     routeCaption();
   }
 }
